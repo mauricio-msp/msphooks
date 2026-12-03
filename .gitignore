@@ -34,3 +34,8 @@ next-env.d.ts
 # local only
 docs
 home.png
+
+# env
+.env
+.env.*
+!.env.example

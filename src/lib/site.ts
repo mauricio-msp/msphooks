@@ -14,6 +14,10 @@ export const AUTHOR = { name: 'Maurício Porfírio', url: 'https://github.com/ma
 
 export const REPO_URL = 'https://github.com/mauricio-msp/msphooks'
 
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID
+
+export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+
 export function pageMetadata({
   title,
   description,

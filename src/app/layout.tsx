@@ -1,5 +1,6 @@
 import '@/app/globals.css'
 
+import { GoogleAnalytics } from '@next/third-parties/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
@@ -13,6 +14,8 @@ import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import {
   AUTHOR,
+  GA_ID,
+  GOOGLE_SITE_VERIFICATION,
   pageMetadata,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -51,6 +54,7 @@ export const metadata: Metadata = {
     'copiar e colar',
   ],
   robots: { index: true, follow: true },
+  verification: GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : undefined,
 }
 
 const navGroups: NavGroup[] = hookGroups.map((group) => ({
@@ -87,6 +91,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Analytics />
         <SpeedInsights />
       </body>
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   )
 }
