@@ -21,7 +21,7 @@ export function Demo() {
         <dt className="text-muted-foreground">debounced</dt>
         <dd className="truncate font-semibold">{debounced || 'vazio'}</dd>
       </dl>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         O valor <code>debounced</code> só acompanha 500&nbsp;ms depois que você para de digitar.
       </p>
     </div>

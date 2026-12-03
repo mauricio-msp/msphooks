@@ -20,7 +20,7 @@ export function Demo() {
           Clique <strong>fora</strong> desta caixa para fechá-la.
         </div>
       ) : (
-        <p className="text-muted-foreground text-sm">Caixa fechada.</p>
+        <p className="text-sm text-muted-foreground">Caixa fechada.</p>
       )}
     </div>
   )

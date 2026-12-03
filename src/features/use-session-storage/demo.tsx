@@ -10,7 +10,7 @@ export function Demo() {
   return (
     <div className="space-y-3">
       <div className="space-y-2">
-        <label htmlFor={inputId} className="text-muted-foreground text-sm">
+        <label htmlFor={inputId} className="text-sm text-muted-foreground">
           Digite algo e recarregue a página (mesma aba):
         </label>
         <input
@@ -25,7 +25,7 @@ export function Demo() {
         sessionStorage["msp-demo:name"] ={' '}
         <span className="font-semibold">{name ? `"${name}"` : "''"}</span>
       </p>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Persiste só nesta aba e some ao fechá-la, sessionStorage não sincroniza entre abas.
       </p>
     </div>

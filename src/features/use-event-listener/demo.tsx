@@ -16,14 +16,14 @@ export function Demo() {
   return (
     <div className="space-y-3">
       <div role="status" aria-live="polite" className="flex items-baseline gap-3 font-mono">
-        <span className="text-muted-foreground text-sm">última tecla</span>
-        <kbd className="rounded border bg-muted px-2 py-0.5 font-semibold text-lg">
+        <span className="text-sm text-muted-foreground">última tecla</span>
+        <kbd className="rounded-sm border bg-muted px-2 py-0.5 text-lg font-semibold">
           {key ?? 'nenhuma'}
         </kbd>
-        <span className="text-muted-foreground text-sm">total</span>
-        <span className="font-semibold text-lg tabular-nums">{count}</span>
+        <span className="text-sm text-muted-foreground">total</span>
+        <span className="text-lg font-semibold tabular-nums">{count}</span>
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Pressione qualquer tecla, o listener de <code>keydown</code> na window é registrado uma vez
         e sempre chama o handler mais recente, sem re-bind a cada render.
       </p>

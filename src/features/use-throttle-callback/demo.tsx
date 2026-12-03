@@ -26,7 +26,7 @@ export function Demo() {
         <dt className="text-muted-foreground">execuções (throttled)</dt>
         <dd className="font-semibold tabular-nums">{runs}</dd>
       </dl>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Clique repetidamente, a ação roda no máximo uma vez por segundo (a 1ª imediata, a última no
         fim da janela).
       </p>

@@ -31,7 +31,7 @@ export function Demo() {
           </p>
         </div>
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Desative a rede (DevTools → Network → Offline) para ver o banner reagir em tempo real.
       </p>
     </div>

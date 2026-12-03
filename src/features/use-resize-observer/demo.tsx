@@ -18,7 +18,7 @@ export function Demo() {
           {size ? `${Math.round(size.width)} × ${Math.round(size.height)} px` : 'medindo'}
         </span>
       </p>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Redimensione o campo acima pelo canto inferior direito. O tamanho reage via{' '}
         <code>ResizeObserver</code>, sem ouvir o <code>resize</code> da janela.
       </p>

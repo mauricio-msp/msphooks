@@ -80,7 +80,7 @@ const PRINCIPLES: [string, string][] = [
 
 function H2({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="scroll-mt-20 font-semibold text-2xl tracking-tight">
+    <h2 id={id} className="scroll-mt-20 text-2xl font-semibold tracking-tight">
       {children}
     </h2>
   )
@@ -98,8 +98,8 @@ export default function Concepts() {
   return (
     <DocLayout toc={TOC}>
       <header className="space-y-4">
-        <h1 className="font-semibold text-4xl tracking-tight">Conceitos</h1>
-        <p className="text-balance text-lg text-muted-foreground">
+        <h1 className="text-4xl font-semibold tracking-tight">Conceitos</h1>
+        <p className="text-lg text-balance text-muted-foreground">
           Por que os hooks que leem do navegador são feitos sobre <C>useSyncExternalStore</C>, o
           contrato que o React criou para ler de fontes externas.
         </p>
@@ -146,14 +146,14 @@ export default function Concepts() {
         <dl className="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
           <div className="bg-card p-5">
             <dt className="font-medium">Leitura direta</dt>
-            <dd className="mt-1 text-muted-foreground text-sm leading-relaxed">
+            <dd className="mt-1 text-sm/relaxed text-muted-foreground">
               A API tem um getter síncrono, então o snapshot lê direto dele: <C>navigator.onLine</C>
               , <C>matchMedia().matches</C>, <C>location.hash</C>, <C>innerWidth</C>.
             </dd>
           </div>
           <div className="bg-card p-5">
             <dt className="font-medium">Store com cache</dt>
-            <dd className="mt-1 text-muted-foreground text-sm leading-relaxed">
+            <dd className="mt-1 text-sm/relaxed text-muted-foreground">
               O valor só chega por callback ou promise, como em <C>watchPosition</C> e{' '}
               <C>WebSocket</C>. O hook guarda o último valor num pequeno store e devolve a mesma
               referência até ele mudar.
@@ -167,10 +167,10 @@ export default function Concepts() {
         <ol className="divide-y rounded-lg border">
           {PRINCIPLES.map(([title, body], index) => (
             <li key={title} className="flex gap-4 p-5">
-              <span className="font-mono text-primary text-sm tabular-nums">{index + 1}</span>
+              <span className="font-mono text-sm text-primary tabular-nums">{index + 1}</span>
               <div>
                 <p className="font-medium">{title}</p>
-                <p className="mt-1 text-muted-foreground text-sm leading-relaxed">{body}</p>
+                <p className="mt-1 text-sm/relaxed text-muted-foreground">{body}</p>
               </div>
             </li>
           ))}

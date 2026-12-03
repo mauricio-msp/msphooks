@@ -26,7 +26,7 @@ export function Demo() {
         ))}
       </div>
 
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Redimensione a janela, cada chip acende quando a largura cruza o breakpoint. Composto sobre{' '}
         <code>useMediaQuery</code>, uma query por breakpoint.
       </p>

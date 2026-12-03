@@ -24,7 +24,7 @@ export function Demo() {
         <dt className="text-muted-foreground">salvos (debounced)</dt>
         <dd className="font-semibold tabular-nums">{saved}</dd>
       </dl>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         A ação "salvar" só roda 600&nbsp;ms depois que você para de digitar, muitos eventos, uma
         execução.
       </p>

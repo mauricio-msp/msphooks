@@ -31,12 +31,12 @@ export function Demo() {
           data-state={visible ? 'visible' : 'hidden'}
           className="size-3 rounded-full bg-muted-foreground data-[state=visible]:bg-success"
         />
-        <span className="font-mono font-semibold text-3xl tabular-nums">{format(seconds)}</span>
-        <span className="text-muted-foreground text-sm">
+        <span className="font-mono text-3xl font-semibold tabular-nums">{format(seconds)}</span>
+        <span className="text-sm text-muted-foreground">
           {visible ? 'contando…' : 'pausado (aba oculta)'}
         </span>
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Este cronômetro conta o tempo em que a aba esteve <strong>visível</strong>. Troque de aba ou
         minimize a janela por alguns segundos e volte, ele pausou enquanto{' '}
         <code>visibilityState</code> era <code>hidden</code> e retomou ao voltar.

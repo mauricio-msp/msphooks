@@ -14,7 +14,7 @@ export function Demo() {
           data-state={on ? 'on' : 'off'}
           className="size-3 rounded-full bg-muted-foreground data-[state=on]:bg-success"
         />
-        <span className="font-mono font-semibold text-lg">{on ? 'on' : 'off'}</span>
+        <span className="font-mono text-lg font-semibold">{on ? 'on' : 'off'}</span>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={() => toggle()}>

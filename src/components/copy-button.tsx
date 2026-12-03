@@ -36,7 +36,7 @@ export function CopyButton({ value, className }: { value: string; className?: st
       data-copied={copied}
       data-icon-trigger
       className={cn(
-        'absolute right-2.5 border bg-background/60 text-muted-foreground opacity-0 backdrop-blur hover:text-foreground focus-visible:opacity-100 group-hover/code:opacity-100',
+        'absolute right-2.5 border bg-background/60 text-muted-foreground opacity-0 backdrop-blur-sm group-hover/code:opacity-100 hover:text-foreground focus-visible:opacity-100',
         className,
       )}
     >

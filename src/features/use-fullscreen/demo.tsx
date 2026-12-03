@@ -19,8 +19,8 @@ export function Demo() {
       <Button size="sm" disabled={!supported} onClick={() => toggle()}>
         {isFullscreen ? 'Sair da tela cheia' : 'Entrar em tela cheia'}
       </Button>
-      {!supported && <p className="text-muted-foreground text-sm">Fullscreen API não suportada.</p>}
-      <p className="text-muted-foreground text-sm">
+      {!supported && <p className="text-sm text-muted-foreground">Fullscreen API não suportada.</p>}
+      <p className="text-sm text-muted-foreground">
         `isFullscreen` é um booleano lido de `document.fullscreenElement`; `enter/exit/toggle` são
         métodos estáveis fora do snapshot.
       </p>

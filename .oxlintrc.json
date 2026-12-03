@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "jsx-a11y", "nextjs", "import", "vitest"],
+  "jsPlugins": ["eslint-plugin-better-tailwindcss"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -11,7 +12,11 @@
     "react/rules-of-hooks": "error",
     "import/no-unassigned-import": "off",
     "vitest/require-mock-type-parameters": "off",
-    "jsx-a11y/prefer-tag-over-role": "off"
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "better-tailwindcss/enforce-canonical-classes": "warn",
+    "better-tailwindcss/no-duplicate-classes": "warn",
+    "better-tailwindcss/no-deprecated-classes": "warn",
+    "better-tailwindcss/no-unnecessary-whitespace": "warn"
   },
   "ignorePatterns": ["out", ".next", "node_modules"],
   "overrides": [
@@ -22,5 +27,11 @@
         "eslint/no-shadow": "off"
       }
     }
-  ]
+  ],
+  "settings": {
+    "better-tailwindcss": {
+      "entryPoint": "src/app/globals.css",
+      "rootFontSize": 16
+    }
+  }
 }

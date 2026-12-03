@@ -95,7 +95,7 @@ export function LogoMark({ className }: { className?: string }) {
       )}
     >
       <span ref={spinRef} className="flex will-change-transform">
-        <Webhook className="size-[18px]" aria-hidden />
+        <Webhook className="size-4.5" aria-hidden />
       </span>
     </span>
   )

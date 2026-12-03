@@ -26,7 +26,7 @@ export function Demo() {
           Zerar
         </Button>
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Incrementa a cada 500&nbsp;ms. <code>delay = null</code> pausa sem desmontar o componente.
       </p>
     </div>
