@@ -1,0 +1,62 @@
+import '@/app/globals.css'
+
+import type { Metadata } from 'next'
+import { Inter, JetBrains_Mono } from 'next/font/google'
+import type { CSSProperties, ReactNode } from 'react'
+import { AppSidebar, type NavGroup } from '@/components/app-sidebar'
+import { SidebarToggle } from '@/components/sidebar-toggle'
+import { ThemeProvider } from '@/components/theme/theme-provider'
+import { ThemeToggle } from '@/components/theme/theme-toggle'
+import { Separator } from '@/components/ui/separator'
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
+import { hookGroups } from '@/registry'
+
+const sans = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+})
+
+export const metadata: Metadata = {
+  title: { default: '@msp/hooks', template: '%s | @msp/hooks' },
+  description:
+    'Hooks React em TypeScript feitos sobre useSyncExternalStore. Sem pacote: copie o arquivo e ele é seu.',
+}
+
+const navGroups: NavGroup[] = hookGroups.map((group) => ({
+  category: group.category,
+  label: group.label,
+  hooks: group.hooks.map((hook) => ({ id: hook.id, name: hook.name })),
+}))
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="pt-BR" suppressHydrationWarning className={`${sans.variable} ${mono.variable} scroll-smooth`}>
+      <body>
+        <ThemeProvider>
+          <SidebarProvider
+            style={
+              { '--sidebar-width': '17rem', '--sidebar-width-mobile': '18rem' } as CSSProperties
+            }
+          >
+            <AppSidebar groups={navGroups} />
+            <SidebarInset>
+              <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
+                <SidebarToggle className="-ml-1" />
+                <Separator orientation="vertical" className="mr-2 h-4" />
+                <ThemeToggle className="ml-auto" />
+              </header>
+              <main className="min-w-0 flex-1">{children}</main>
+            </SidebarInset>
+          </SidebarProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}

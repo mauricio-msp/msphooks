@@ -1,0 +1,63 @@
+'use client'
+
+import { useId, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { useMediaQuery } from './index'
+
+const PRESETS = [
+  '(prefers-color-scheme: dark)',
+  '(prefers-reduced-motion: reduce)',
+  '(min-width: 768px)',
+  '(orientation: landscape)',
+] as const
+
+function QueryRow({ query }: { query: string }) {
+  const matches = useMediaQuery(query)
+  return (
+    <li
+      role="status"
+      aria-live="polite"
+      className="flex items-center justify-between gap-4 rounded-md border bg-muted/30 px-3 py-2"
+    >
+      <code className="text-xs sm:text-sm">{query}</code>
+      <span
+        data-matches={matches}
+        className={cn(
+          'shrink-0 rounded px-2 py-0.5 font-mono text-xs font-semibold',
+          'bg-muted text-muted-foreground data-[matches=true]:bg-success/15 data-[matches=true]:text-success',
+        )}
+      >
+        {String(matches)}
+      </span>
+    </li>
+  )
+}
+
+export function Demo() {
+  const inputId = useId()
+  const [custom, setCustom] = useState('(min-width: 1024px)')
+
+  return (
+    <div className="space-y-4">
+      <ul className="space-y-2">
+        {PRESETS.map((query) => (
+          <QueryRow key={query} query={query} />
+        ))}
+      </ul>
+
+      <div className="space-y-2">
+        <label htmlFor={inputId} className="text-muted-foreground text-sm">
+          Sua própria query, redimensione a janela ou troque o tema do SO para vê-la mudar:
+        </label>
+        <input
+          id={inputId}
+          value={custom}
+          onChange={(event) => setCustom(event.target.value)}
+          spellCheck={false}
+          className="w-full rounded-md border bg-background px-3 py-2 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        {custom.trim() ? <QueryRow query={custom.trim()} /> : null}
+      </div>
+    </div>
+  )
+}
