@@ -1,6 +1,7 @@
 import '@/app/globals.css'
 
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import type { CSSProperties, ReactNode } from 'react'
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </SidebarProvider>
         </ThemeProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
