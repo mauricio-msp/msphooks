@@ -9,7 +9,7 @@ export function buildSearchIndex(): SearchEntry[] {
     {
       id: 'page:intro',
       kind: 'page',
-      title: 'Introduction',
+      title: 'Introdução',
       text: 'Hooks React para copiar e colar. Por que, como usar, alias',
       href: '/',
       group: 'Páginas',
@@ -17,7 +17,7 @@ export function buildSearchIndex(): SearchEntry[] {
     {
       id: 'page:concepts',
       kind: 'page',
-      title: 'Concepts',
+      title: 'Conceitos',
       text: 'Por que os hooks que leem do navegador são feitos sobre useSyncExternalStore',
       href: '/concepts/',
       group: 'Páginas',
@@ -26,7 +26,7 @@ export function buildSearchIndex(): SearchEntry[] {
       id: `concepts:${section.id}`,
       kind: 'section' as const,
       title: section.title,
-      parent: 'Concepts',
+      parent: 'Conceitos',
       text: section.label,
       href: `/concepts/#${section.id}`,
       group: 'Seções',

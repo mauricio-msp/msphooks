@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/site'
 import { CONCEPT_SECTIONS, conceptSection } from '@/app/concepts/sections'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Concepts',
+  title: 'Conceitos',
   description: 'Por que os hooks que leem do navegador são feitos sobre useSyncExternalStore.',
   path: '/concepts/',
   type: 'article',
@@ -98,7 +98,7 @@ export default function Concepts() {
   return (
     <DocLayout toc={TOC}>
       <header className="space-y-4">
-        <h1 className="font-semibold text-4xl tracking-tight">Concepts</h1>
+        <h1 className="font-semibold text-4xl tracking-tight">Conceitos</h1>
         <p className="text-balance text-lg text-muted-foreground">
           Por que os hooks que leem do navegador são feitos sobre <C>useSyncExternalStore</C>, o
           contrato que o React criou para ler de fontes externas.

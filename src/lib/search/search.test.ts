@@ -8,7 +8,7 @@ function entry(partial: Partial<SearchEntry> & Pick<SearchEntry, 'id' | 'title'>
 const ENTRIES: SearchEntry[] = [
   entry({ id: 'local', title: 'useLocalStorage', text: 'Persiste estado no local storage' }),
   entry({ id: 'session', title: 'useSessionStorage', text: 'Persiste estado no session storage' }),
-  entry({ id: 'principios', kind: 'section', title: 'Princípios', parent: 'Concepts', text: '' }),
+  entry({ id: 'principios', kind: 'section', title: 'Princípios', parent: 'Conceitos', text: '' }),
   entry({ id: 'online', title: 'useOnline', text: 'navigator.onLine' }),
   entry({ id: 'note', kind: 'section', title: 'Online primeiro', parent: 'useHash', text: '' }),
   entry({ id: 'text-only', title: 'useIdle', text: 'detecta usuário online parado' }),
@@ -42,7 +42,7 @@ describe('searchEntries', () => {
   })
 
   it('matches the parent label', () => {
-    expect(searchEntries(ENTRIES, 'concepts princ').map((e) => e.id)).toEqual(['principios'])
+    expect(searchEntries(ENTRIES, 'conceitos princ').map((e) => e.id)).toEqual(['principios'])
   })
 
   it('respects the limit', () => {
@@ -56,7 +56,7 @@ describe('groupByKind', () => {
       [
         entry({ id: 'sec', kind: 'section', title: 'Storage pode falhar', parent: 'useX' }),
         entry({ id: 'hook', title: 'useLocalStorage' }),
-        entry({ id: 'page', kind: 'page', title: 'Introduction', text: 'storage' }),
+        entry({ id: 'page', kind: 'page', title: 'Introdução', text: 'storage' }),
       ],
       'storage',
     )

@@ -30,8 +30,8 @@ export interface NavGroup {
 }
 
 const GUIDES = [
-  { href: '/', label: 'Introduction' },
-  { href: '/concepts/', label: 'Concepts' },
+  { href: '/', label: 'Introdução' },
+  { href: '/concepts/', label: 'Conceitos' },
 ]
 
 function SectionLabel({
@@ -87,7 +87,7 @@ export function AppSidebar({
       <SidebarContent className="overflow-hidden">
         <ScrollArea className="h-full">
           <SidebarGroup data-icon-trigger>
-            <SectionLabel icon={GETTING_STARTED_ICON}>Getting Started</SectionLabel>
+            <SectionLabel icon={GETTING_STARTED_ICON}>Primeiros passos</SectionLabel>
             <SidebarMenu>
               {GUIDES.map((guide) => (
                 <SidebarMenuItem key={guide.href}>

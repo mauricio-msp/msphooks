@@ -7,10 +7,10 @@ const index = buildSearchIndex()
 describe('buildSearchIndex', () => {
   it('includes the guide pages', () => {
     expect(index).toContainEqual(
-      expect.objectContaining({ kind: 'page', title: 'Introduction', href: '/' }),
+      expect.objectContaining({ kind: 'page', title: 'Introdução', href: '/' }),
     )
     expect(index).toContainEqual(
-      expect.objectContaining({ kind: 'page', title: 'Concepts', href: '/concepts/' }),
+      expect.objectContaining({ kind: 'page', title: 'Conceitos', href: '/concepts/' }),
     )
   })
 
@@ -35,7 +35,7 @@ describe('buildSearchIndex', () => {
       expect(index).toContainEqual(
         expect.objectContaining({
           kind: 'section',
-          parent: 'Concepts',
+          parent: 'Conceitos',
           href: `/concepts/#${section.id}`,
         }),
       )
