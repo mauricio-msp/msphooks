@@ -148,6 +148,9 @@
   html {
     scroll-padding-top: 5rem;
   }
+  [tabindex='-1']:focus {
+    outline: none;
+  }
   body {
     @apply bg-background font-sans text-foreground;
   }

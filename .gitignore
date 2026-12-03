@@ -33,6 +33,7 @@ next-env.d.ts
 
 # local only
 docs
+.superpowers
 home.png
 
 # env

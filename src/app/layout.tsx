@@ -7,6 +7,7 @@ import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import type { CSSProperties, ReactNode } from 'react'
 import { AppSidebar, type NavGroup } from '@/components/app-sidebar'
+import { SearchDialog } from '@/components/search/search-dialog'
 import { SidebarToggle } from '@/components/sidebar-toggle'
 import { ThemeProvider } from '@/components/theme/theme-provider'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
@@ -82,7 +83,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
                 <SidebarToggle className="-ml-1" />
                 <Separator orientation="vertical" className="mr-2 h-4" />
-                <ThemeToggle className="ml-auto" />
+                <SearchDialog className="ml-auto" />
+                <ThemeToggle />
               </header>
               <main className="min-w-0 flex-1">{children}</main>
             </SidebarInset>

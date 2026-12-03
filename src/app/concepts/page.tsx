@@ -4,6 +4,7 @@ import { CodeBlock } from '@/components/code-block'
 import { DocLayout } from '@/components/doc-layout'
 import type { TocItem } from '@/components/table-of-contents'
 import { pageMetadata } from '@/lib/site'
+import { CONCEPT_SECTIONS, conceptSection } from '@/app/concepts/sections'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Concepts',
@@ -12,12 +13,7 @@ export const metadata: Metadata = pageMetadata({
   type: 'article',
 })
 
-const TOC: TocItem[] = [
-  { id: 'problema', label: 'O problema' },
-  { id: 'contrato', label: 'O contrato' },
-  { id: 'duas-formas', label: 'Duas formas de fonte' },
-  { id: 'principios', label: 'Princípios' },
-]
+const TOC: TocItem[] = CONCEPT_SECTIONS.map(({ id, label }) => ({ id, label }))
 
 const WRONG_EXAMPLE = `// O padrão comum, e por que ele falha
 function useOnline() {
@@ -110,7 +106,7 @@ export default function Concepts() {
       </header>
 
       <section className="space-y-4">
-        <H2 id="problema">O problema com useState e useEffect</H2>
+        <H2 id="problema">{conceptSection('problema').title}</H2>
         <Prose>
           A maioria dos hooks que leem do navegador segue o mesmo molde: <C>useState</C> com um
           valor inicial e um <C>useEffect</C> que assina eventos e chama o setter. Funciona quase
@@ -128,7 +124,7 @@ export default function Concepts() {
       </section>
 
       <section className="space-y-4">
-        <H2 id="contrato">O contrato de useSyncExternalStore</H2>
+        <H2 id="contrato">{conceptSection('contrato').title}</H2>
         <Prose>
           Você descreve a fonte com três funções e o React cuida do resto, inclusive da consistência
           com renderização concorrente.
@@ -142,7 +138,7 @@ export default function Concepts() {
       </section>
 
       <section className="space-y-4">
-        <H2 id="duas-formas">Duas formas de fonte</H2>
+        <H2 id="duas-formas">{conceptSection('duas-formas').title}</H2>
         <Prose>
           O <C>getSnapshot</C> precisa ler o valor de forma síncrona. Isso separa as fontes em dois
           formatos de implementação.
@@ -167,7 +163,7 @@ export default function Concepts() {
       </section>
 
       <section className="space-y-4">
-        <H2 id="principios">Princípios</H2>
+        <H2 id="principios">{conceptSection('principios').title}</H2>
         <ol className="divide-y rounded-lg border">
           {PRINCIPLES.map(([title, body], index) => (
             <li key={title} className="flex gap-4 p-5">

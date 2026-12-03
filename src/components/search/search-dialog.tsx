@@ -1,0 +1,221 @@
+'use client'
+
+import { FileTextIcon, HashIcon, SearchIcon, WebhookIcon } from 'lucide-react'
+import { usePathname, useRouter } from 'next/navigation'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { isSearchShortcut } from '@/components/search/shortcut'
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { groupByKind, searchEntries } from '@/lib/search/search'
+import type { SearchEntry } from '@/lib/search/types'
+import { cn } from '@/lib/utils'
+
+type Status = 'idle' | 'loading' | 'ready' | 'error'
+
+const KIND_ICON = { page: FileTextIcon, hook: WebhookIcon, section: HashIcon }
+
+const noopSubscribe = () => () => {}
+
+function useIsMac() {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => /mac|iphone|ipad/i.test(navigator.userAgent),
+    () => false,
+  )
+}
+
+function groupByLabel(entries: SearchEntry[], key: (entry: SearchEntry) => string) {
+  const groups = new Map<string, SearchEntry[]>()
+
+  for (const entry of entries) {
+    const name = key(entry)
+    groups.set(name, [...(groups.get(name) ?? []), entry])
+  }
+
+  return [...groups]
+}
+
+export function SearchDialog({ className }: { className?: string }) {
+  const router = useRouter()
+  const pathname = usePathname()
+  const isMac = useIsMac()
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [entries, setEntries] = useState<SearchEntry[]>([])
+  const [status, setStatus] = useState<Status>('idle')
+  const pendingHash = useRef<string | null>(null)
+
+  const load = useCallback(() => {
+    setStatus('loading')
+
+    fetch('/search-index.json')
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status))
+        return response.json() as Promise<SearchEntry[]>
+      })
+      .then((data) => {
+        setEntries(data)
+        setStatus('ready')
+      })
+      .catch(() => setStatus('error'))
+  }, [])
+
+  const changeOpen = useCallback(
+    (next: boolean) => {
+      setOpen(next)
+
+      if (next && (status === 'idle' || status === 'error')) load()
+      if (!next) setQuery('')
+    },
+    [load, status],
+  )
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!isSearchShortcut(event)) return
+
+      event.preventDefault()
+      changeOpen(!open)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [changeOpen, open])
+
+  const groups = useMemo(() => {
+    if (query.trim()) return groupByKind(searchEntries(entries, query))
+
+    return groupByLabel(
+      entries.filter((e) => e.kind !== 'section'),
+      (e) => e.group,
+    )
+  }, [entries, query])
+
+  const select = (entry: SearchEntry) => {
+    const [path, hash] = entry.href.split('#')
+    const samePage = pathname.replace(/\/$/, '') === path.replace(/\/$/, '')
+
+    pendingHash.current = samePage && hash ? hash : null
+    changeOpen(false)
+
+    if (!samePage) router.push(entry.href)
+  }
+
+  const scrollToPending = (event: Event) => {
+    const hash = pendingHash.current
+    if (!hash) return
+
+    event.preventDefault()
+    pendingHash.current = null
+    history.replaceState(null, '', `#${hash}`)
+
+    const target = document.getElementById(hash)
+    if (!target) return
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    target.focus({ preventScroll: true })
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => changeOpen(true)}
+        aria-label="Buscar"
+        aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
+        className={cn(
+          'flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3 text-muted-foreground text-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:w-56',
+          className,
+        )}
+      >
+        <SearchIcon className="size-4 shrink-0" />
+        <span className="hidden sm:inline">Buscar…</span>
+        <kbd className="ml-auto hidden rounded border bg-muted px-1.5 font-mono text-[11px] sm:inline">
+          {isMac ? '⌘K' : 'Ctrl K'}
+        </kbd>
+      </button>
+
+      <Dialog open={open} onOpenChange={changeOpen}>
+        <DialogContent
+          className="top-[15%] translate-y-0 overflow-hidden p-0 sm:max-w-xl"
+          showCloseButton={false}
+          onCloseAutoFocus={scrollToPending}
+        >
+          <DialogTitle className="sr-only">Buscar na documentação</DialogTitle>
+          <DialogDescription className="sr-only">
+            Busque hooks, seções e parâmetros. Use as setas para navegar e Enter para abrir.
+          </DialogDescription>
+
+          <Command
+            label="Buscar na documentação"
+            shouldFilter={false}
+            className="**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]]:px-2 **:[[cmdk-item]]:px-2  **:[[cmdk-item]]:py-2.5"
+          >
+            <CommandInput
+              value={query}
+              onValueChange={setQuery}
+              placeholder="Buscar hooks, seções, parâmetros..."
+            />
+
+            {status === 'loading' ? (
+              <p role="status" className="py-6 text-center text-muted-foreground text-sm">
+                Carregando…
+              </p>
+            ) : null}
+
+            {status === 'error' ? (
+              <p role="alert" className="py-6 text-center text-destructive text-sm">
+                Não foi possível carregar a busca.
+              </p>
+            ) : null}
+
+            <CommandList label="Resultados" className="max-h-[min(60vh,420px)]">
+              {status === 'ready' ? <CommandEmpty>Nada encontrado.</CommandEmpty> : null}
+
+              {groups.map(([name, items]) => (
+                <CommandGroup key={name} heading={name}>
+                  {items.map((entry) => {
+                    const Icon = KIND_ICON[entry.kind]
+
+                    return (
+                      <CommandItem
+                        key={entry.id}
+                        value={entry.id}
+                        onSelect={() => select(entry)}
+                        className="gap-3"
+                      >
+                        <Icon className="size-4 shrink-0 text-muted-foreground" />
+                        <span className="min-w-0 flex-1 truncate">
+                          {entry.parent ? (
+                            <span className="text-muted-foreground">{entry.parent} › </span>
+                          ) : null}
+                          <span className={cn(entry.kind === 'hook' && 'font-mono')}>
+                            {entry.title}
+                          </span>
+                        </span>
+                        {entry.summary ? (
+                          <span className="hidden max-w-[45%] truncate text-muted-foreground text-xs sm:inline">
+                            {entry.summary}
+                          </span>
+                        ) : null}
+                      </CommandItem>
+                    )
+                  })}
+                </CommandGroup>
+              ))}
+            </CommandList>
+          </Command>
+        </DialogContent>
+      </Dialog>
+    </>
+  )
+}
