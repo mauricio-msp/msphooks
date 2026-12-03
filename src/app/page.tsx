@@ -39,7 +39,7 @@ const ALIAS_EXAMPLE = `// tsconfig.json
 
 function H2({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="scroll-mt-20 font-semibold text-2xl tracking-tight">
+    <h2 id={id} className="scroll-mt-20 text-2xl font-semibold tracking-tight">
       {children}
     </h2>
   )
@@ -61,8 +61,8 @@ export default function Home() {
     <DocLayout toc={TOC}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }} />
       <header className="space-y-4">
-        <h1 className="font-semibold text-4xl tracking-tight">Hooks React para copiar e colar</h1>
-        <p className="text-balance text-lg text-muted-foreground">
+        <h1 className="text-4xl font-semibold tracking-tight">Hooks React para copiar e colar</h1>
+        <p className="text-lg text-balance text-muted-foreground">
           {hooks.length} hooks em TypeScript para o que o dia a dia pede: viewport, storage, rede,
           timers e eventos. Leia a implementação, veja a demo e copie o arquivo. Os{' '}
           <Link href="/concepts/" className="font-medium text-primary underline underline-offset-4">
@@ -78,7 +78,7 @@ export default function Home() {
           {POINTS.map(([title, body]) => (
             <div key={title} className="bg-card p-5">
               <dt className="font-medium">{title}</dt>
-              <dd className="mt-1 text-muted-foreground text-sm leading-relaxed">{body}</dd>
+              <dd className="mt-1 text-sm/relaxed text-muted-foreground">{body}</dd>
             </div>
           ))}
         </dl>
@@ -111,7 +111,7 @@ export default function Home() {
                 </span>
                 <div>
                   <h3 className="font-semibold">{group.label}</h3>
-                  <p className="text-muted-foreground text-sm">{group.description}</p>
+                  <p className="text-sm text-muted-foreground">{group.description}</p>
                 </div>
               </div>
               <ul className="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
@@ -121,8 +121,8 @@ export default function Home() {
                       href={`/hooks/${hook.id}/`}
                       className="block h-full p-4 transition-colors hover:bg-muted/60"
                     >
-                      <span className="font-medium font-mono text-sm">{hook.name}</span>
-                      <span className="mt-1 block text-muted-foreground text-sm leading-relaxed">
+                      <span className="font-mono text-sm font-medium">{hook.name}</span>
+                      <span className="mt-1 block text-sm/relaxed text-muted-foreground">
                         {hook.summary}
                       </span>
                     </Link>

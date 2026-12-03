@@ -133,13 +133,13 @@ export function SearchDialog({ className }: { className?: string }) {
         aria-label="Buscar"
         aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
         className={cn(
-          'flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3 text-muted-foreground text-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:w-56',
+          'flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:w-56',
           className,
         )}
       >
         <SearchIcon className="size-4 shrink-0" />
         <span className="hidden sm:inline">Buscar…</span>
-        <kbd className="ml-auto hidden rounded border bg-muted px-1.5 font-mono text-[11px] sm:inline">
+        <kbd className="ml-auto hidden rounded-sm border bg-muted px-1.5 font-mono text-[11px] sm:inline">
           {isMac ? '⌘K' : 'Ctrl K'}
         </kbd>
       </button>
@@ -158,7 +158,7 @@ export function SearchDialog({ className }: { className?: string }) {
           <Command
             label="Buscar na documentação"
             shouldFilter={false}
-            className="**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]]:px-2 **:[[cmdk-item]]:px-2  **:[[cmdk-item]]:py-2.5"
+            className="**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]]:px-2 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-2.5"
           >
             <CommandInput
               value={query}
@@ -167,13 +167,13 @@ export function SearchDialog({ className }: { className?: string }) {
             />
 
             {status === 'loading' ? (
-              <p role="status" className="py-6 text-center text-muted-foreground text-sm">
+              <p role="status" className="py-6 text-center text-sm text-muted-foreground">
                 Carregando…
               </p>
             ) : null}
 
             {status === 'error' ? (
-              <p role="alert" className="py-6 text-center text-destructive text-sm">
+              <p role="alert" className="py-6 text-center text-sm text-destructive">
                 Não foi possível carregar a busca.
               </p>
             ) : null}
@@ -203,7 +203,7 @@ export function SearchDialog({ className }: { className?: string }) {
                           </span>
                         </span>
                         {entry.summary ? (
-                          <span className="hidden max-w-[45%] truncate text-muted-foreground text-xs sm:inline">
+                          <span className="hidden max-w-[45%] truncate text-xs text-muted-foreground sm:inline">
                             {entry.summary}
                           </span>
                         ) : null}

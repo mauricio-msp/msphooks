@@ -44,7 +44,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           title={label}
           onClick={() => setTheme(value)}
           data-icon-trigger
-          className="flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground aria-checked:bg-muted aria-checked:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-checked:bg-muted aria-checked:text-foreground"
         >
           <LoopIcon icon={Icon} />
         </button>

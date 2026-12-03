@@ -32,7 +32,7 @@ export function Demo() {
         <span className="font-semibold">{String(isIntersecting)}</span>
       </p>
 
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Role a caixa, quando o alvo entra na área visível, <code>isIntersecting</code> vira{' '}
         <code>true</code>. É a base de lazy-load, scroll infinito e animações ao rolar.
       </p>

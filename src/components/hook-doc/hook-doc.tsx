@@ -22,7 +22,7 @@ import { readHookSource } from '@/registry/source'
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-20 space-y-4">
-      <h2 className="font-semibold text-2xl tracking-tight">{title}</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
       {children}
     </section>
   )
@@ -30,7 +30,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function TypeChip({ children }: { children: ReactNode }) {
   return (
-    <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
+    <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
       {children}
     </code>
   )
@@ -50,7 +50,7 @@ function FieldsTable({ rows, first }: { rows: (HookParam | HookTypeField)[]; fir
         <tbody>
           {rows.map((row) => (
             <tr key={row.name} className="border-b align-top last:border-0">
-              <td className="whitespace-nowrap px-4 py-2.5 font-mono">
+              <td className="px-4 py-2.5 font-mono whitespace-nowrap">
                 {row.name}
                 {row.optional ? <span className="text-muted-foreground">?</span> : null}
               </td>
@@ -76,8 +76,8 @@ function FieldsTable({ rows, first }: { rows: (HookParam | HookTypeField)[]; fir
 function Returns({ returns }: { returns: HookReturn }) {
   return (
     <div className="space-y-1.5">
-      <p className="font-medium text-sm">Retorno</p>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm font-medium">Retorno</p>
+      <p className="text-sm text-muted-foreground">
         <TypeChip>{returns.type}</TypeChip>: <RichText text={returns.description} />
       </p>
     </div>
@@ -101,7 +101,7 @@ function HookCode({ hook }: { hook: HookMeta }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Copie para <TypeChip>src/hooks/</TypeChip> e importe.
         {deps.length ? (
           <>
@@ -138,12 +138,12 @@ function NeighborLink({ hook, direction }: { hook: HookMeta; direction: 'prev' |
       data-icon-trigger
       className={`flex flex-col gap-1 rounded-lg border p-4 transition-colors hover:border-primary ${isNext ? 'items-end text-right' : ''}`}
     >
-      <span className="flex items-center gap-1 text-muted-foreground text-xs">
+      <span className="flex items-center gap-1 text-xs text-muted-foreground">
         {isNext ? null : <LoopIcon icon={ArrowLeftIcon} size={14} period={900} />}
         {isNext ? 'Próximo' : 'Anterior'}
         {isNext ? <LoopIcon icon={ArrowRightIcon} size={14} period={900} /> : null}
       </span>
-      <span className="font-medium font-mono">{hook.name}</span>
+      <span className="font-mono font-medium">{hook.name}</span>
     </Link>
   )
 }
@@ -163,14 +163,14 @@ export function HookDoc({ hook }: { hook: HookMeta }) {
   return (
     <DocLayout toc={toc}>
       <header className="space-y-4">
-        <h1 className="font-mono font-semibold text-3xl tracking-tight">{hook.name}</h1>
-        <p className="text-balance text-lg text-muted-foreground">{hook.summary}</p>
+        <h1 className="font-mono text-3xl font-semibold tracking-tight">{hook.name}</h1>
+        <p className="text-lg text-balance text-muted-foreground">{hook.summary}</p>
         {hook.source ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             Fonte: <TypeChip>{hook.source}</TypeChip>
           </p>
         ) : null}
-        <div className="space-y-3 text-pretty leading-relaxed">
+        <div className="space-y-3 leading-relaxed text-pretty">
           {hook.description.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>
               <RichText text={paragraph} />
@@ -197,7 +197,7 @@ export function HookDoc({ hook }: { hook: HookMeta }) {
         <Returns returns={hook.returns} />
         {hook.typeAliases?.length ? (
           <div className="space-y-4">
-            <p className="font-medium text-sm">Tipos</p>
+            <p className="text-sm font-medium">Tipos</p>
             {hook.typeAliases.map((alias) => (
               <TypeAlias key={alias.name} alias={alias} />
             ))}
@@ -211,7 +211,7 @@ export function HookDoc({ hook }: { hook: HookMeta }) {
             {hook.notes.map((note) => (
               <div key={note.title} className="p-4">
                 <dt className="font-medium">{note.title}</dt>
-                <dd className="mt-1 text-muted-foreground text-sm leading-relaxed">
+                <dd className="mt-1 text-sm/relaxed text-muted-foreground">
                   <RichText text={note.body} />
                 </dd>
               </div>

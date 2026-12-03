@@ -20,7 +20,7 @@ export function Demo() {
           {done ? 'Copiado!' : 'Copiar'}
         </Button>
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Último copiado: <code>{copied ?? 'nada ainda'}</code>. Cole em qualquer lugar para conferir.
       </p>
     </div>

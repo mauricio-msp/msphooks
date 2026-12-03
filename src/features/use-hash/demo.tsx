@@ -9,8 +9,8 @@ export function Demo() {
   return (
     <div className="space-y-3">
       <div role="status" aria-live="polite" className="font-mono">
-        <span className="text-muted-foreground text-sm">location.hash = </span>
-        <span className="font-semibold text-2xl">"{hash}"</span>
+        <span className="text-sm text-muted-foreground">location.hash = </span>
+        <span className="text-2xl font-semibold">"{hash}"</span>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={() => (window.location.hash = 'section-1')}>
@@ -23,7 +23,7 @@ export function Demo() {
           Limpar
         </Button>
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Clique nos botões, o hook reflete o <code>#hash</code> da URL via evento{' '}
         <code>hashchange</code>.
       </p>

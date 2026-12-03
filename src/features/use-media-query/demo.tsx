@@ -23,7 +23,7 @@ function QueryRow({ query }: { query: string }) {
       <span
         data-matches={matches}
         className={cn(
-          'shrink-0 rounded px-2 py-0.5 font-mono text-xs font-semibold',
+          'shrink-0 rounded-sm px-2 py-0.5 font-mono text-xs font-semibold',
           'bg-muted text-muted-foreground data-[matches=true]:bg-success/15 data-[matches=true]:text-success',
         )}
       >
@@ -46,7 +46,7 @@ export function Demo() {
       </ul>
 
       <div className="space-y-2">
-        <label htmlFor={inputId} className="text-muted-foreground text-sm">
+        <label htmlFor={inputId} className="text-sm text-muted-foreground">
           Sua própria query, redimensione a janela ou troque o tema do SO para vê-la mudar:
         </label>
         <input

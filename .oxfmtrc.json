@@ -4,5 +4,9 @@
   "semi": false,
   "singleQuote": true,
   "trailingComma": "all",
-  "ignorePatterns": ["out", ".next", "pnpm-lock.yaml"]
+  "ignorePatterns": ["out", ".next", "pnpm-lock.yaml"],
+  "sortTailwindcss": {
+    "stylesheet": "./src/app/globals.css",
+    "functions": ["cn", "clsx", "cva"]
+  }
 }

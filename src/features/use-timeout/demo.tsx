@@ -39,7 +39,7 @@ export function Demo() {
           Cancelar
         </Button>
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Dispara uma vez após 2&nbsp;s. <code>delay = null</code> cancela o agendamento pendente.
       </p>
     </div>

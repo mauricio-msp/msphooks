@@ -51,7 +51,7 @@ export function Demo() {
       </div>
 
       {failed ? (
-        <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-destructive text-sm">
+        <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
           <WifiOff className="size-4 shrink-0" />
           <span>
             Não foi possível conectar ao echo público. Precisa de internet (e o servidor precisa
@@ -95,7 +95,7 @@ export function Demo() {
         )}
       </ul>
 
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Conecta a um echo público (<code>wss://ws.postman-echo.com/raw</code>): cada mensagem
         enviada (
         <ArrowUp className="inline size-3" />) volta como eco (

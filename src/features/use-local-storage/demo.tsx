@@ -9,8 +9,8 @@ export function Demo() {
   return (
     <div className="space-y-3">
       <div role="status" aria-live="polite" className="font-mono">
-        <span className="text-muted-foreground text-sm">localStorage["msp-demo:count"] = </span>
-        <span className="font-semibold text-2xl tabular-nums">{count}</span>
+        <span className="text-sm text-muted-foreground">localStorage["msp-demo:count"] = </span>
+        <span className="text-2xl font-semibold tabular-nums">{count}</span>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={() => setCount((c) => c + 1)}>
@@ -23,7 +23,7 @@ export function Demo() {
           Zerar
         </Button>
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Abra esta página em outra aba e incremente, o valor sincroniza entre abas via evento{' '}
         <code>storage</code>.
       </p>

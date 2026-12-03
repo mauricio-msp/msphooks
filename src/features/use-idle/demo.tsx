@@ -13,7 +13,7 @@ export function Demo() {
       >
         {idle ? 'Inativo. Mexa o mouse para voltar.' : 'Ativo'}
       </div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Vira <code>idle</code> após 3&nbsp;s sem <code>mousemove</code>, <code>keydown</code>,{' '}
         <code>scroll</code> &c. Qualquer atividade rearma o timer.
       </p>

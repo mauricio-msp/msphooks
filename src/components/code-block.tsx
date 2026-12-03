@@ -29,7 +29,7 @@ export async function CodeBlock({
       className={cn('group/code relative overflow-hidden rounded-lg border bg-code', className)}
     >
       {filename ? (
-        <figcaption className="border-b px-4 py-2 font-mono text-muted-foreground text-xs">
+        <figcaption className="border-b px-4 py-2 font-mono text-xs text-muted-foreground">
           {filename}
         </figcaption>
       ) : null}

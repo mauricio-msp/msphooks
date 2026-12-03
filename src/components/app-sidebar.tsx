@@ -78,8 +78,8 @@ export function AppSidebar({
         >
           <LogoMark />
           <span className="flex flex-col leading-tight">
-            <span className="font-mono font-semibold text-sm">@msp/hooks</span>
-            <span className="text-muted-foreground text-xs">Hooks React para copiar</span>
+            <span className="font-mono text-sm font-semibold">@msp/hooks</span>
+            <span className="text-xs text-muted-foreground">Hooks React para copiar</span>
           </span>
         </Link>
       </SidebarHeader>
@@ -107,7 +107,7 @@ export function AppSidebar({
 
           <SidebarSeparator className="my-2" />
           <div className="flex items-baseline justify-between px-4 pt-2 pb-1">
-            <span className="font-semibold text-[13px] text-sidebar-foreground">Hooks</span>
+            <span className="text-[13px] font-semibold text-sidebar-foreground">Hooks</span>
             <span className="text-[13px] text-muted-foreground tabular-nums">{total}</span>
           </div>
 

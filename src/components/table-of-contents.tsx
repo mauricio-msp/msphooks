@@ -33,7 +33,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
 
   return (
     <nav aria-label="Nesta página" className="text-sm">
-      <p className="mb-3 font-medium text-sm">Nesta página</p>
+      <p className="mb-3 text-sm font-medium">Nesta página</p>
       <ul className="space-y-2 border-l">
         {items.map((item) => (
           <li key={item.id}>

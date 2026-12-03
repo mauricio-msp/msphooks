@@ -17,7 +17,7 @@ export function Demo() {
         <dt className="text-muted-foreground">throttled</dt>
         <dd className="truncate font-semibold">{throttled || 'vazio'}</dd>
       </dl>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         O valor <code>throttled</code> acompanha no máximo a cada 500&nbsp;ms enquanto você digita,
         diferente do debounce, ele atualiza durante a digitação, não só no fim.
       </p>
