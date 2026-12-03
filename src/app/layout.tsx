@@ -11,6 +11,13 @@ import { ThemeProvider } from '@/components/theme/theme-provider'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
+import {
+  AUTHOR,
+  pageMetadata,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site'
 import { hookGroups } from '@/registry'
 
 const sans = Inter({
@@ -25,10 +32,25 @@ const mono = JetBrains_Mono({
   display: 'swap',
 })
 
+const HOME_TITLE = `${SITE_NAME} · Hooks React para copiar e colar`
+
 export const metadata: Metadata = {
-  title: { default: '@msp/hooks', template: '%s | @msp/hooks' },
-  description:
-    'Hooks React em TypeScript feitos sobre useSyncExternalStore. Sem pacote: copie o arquivo e ele é seu.',
+  ...pageMetadata({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: '/' }),
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
+  applicationName: SITE_NAME,
+  authors: [AUTHOR],
+  creator: AUTHOR.name,
+  keywords: [
+    'react hooks',
+    'hooks react',
+    'typescript',
+    'useSyncExternalStore',
+    'next.js',
+    'custom hooks',
+    'copiar e colar',
+  ],
+  robots: { index: true, follow: true },
 }
 
 const navGroups: NavGroup[] = hookGroups.map((group) => ({
@@ -39,7 +61,11 @@ const navGroups: NavGroup[] = hookGroups.map((group) => ({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${sans.variable} ${mono.variable} scroll-smooth`}>
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={`${sans.variable} ${mono.variable} scroll-smooth`}
+    >
       <body>
         <ThemeProvider>
           <SidebarProvider

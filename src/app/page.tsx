@@ -5,6 +5,7 @@ import { DocLayout } from '@/components/doc-layout'
 import { GROUP_ICONS, ICON_PERIOD } from '@/components/group-icons'
 import { LoopIcon } from '@/components/loop-icon'
 import type { TocItem } from '@/components/table-of-contents'
+import { AUTHOR, jsonLd, REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import { hookGroups, hooks } from '@/registry'
 
 const TOC: TocItem[] = [
@@ -44,9 +45,21 @@ function H2({ id, children }: { id: string; children: ReactNode }) {
   )
 }
 
+const WEBSITE_JSON_LD = jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  description: SITE_DESCRIPTION,
+  inLanguage: 'pt-BR',
+  author: { '@type': 'Person', ...AUTHOR },
+  sameAs: [REPO_URL],
+})
+
 export default function Home() {
   return (
     <DocLayout toc={TOC}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }} />
       <header className="space-y-4">
         <h1 className="font-semibold text-4xl tracking-tight">Hooks React para copiar e colar</h1>
         <p className="text-balance text-lg text-muted-foreground">

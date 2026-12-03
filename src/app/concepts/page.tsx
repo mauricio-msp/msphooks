@@ -3,11 +3,14 @@ import type { ReactNode } from 'react'
 import { CodeBlock } from '@/components/code-block'
 import { DocLayout } from '@/components/doc-layout'
 import type { TocItem } from '@/components/table-of-contents'
+import { pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Concepts',
   description: 'Por que os hooks que leem do navegador são feitos sobre useSyncExternalStore.',
-}
+  path: '/concepts/',
+  type: 'article',
+})
 
 const TOC: TocItem[] = [
   { id: 'problema', label: 'O problema' },
