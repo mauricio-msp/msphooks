@@ -69,6 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable} scroll-smooth`}
     >
       <body>
@@ -80,7 +81,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           >
             <AppSidebar groups={navGroups} />
             <SidebarInset>
-              <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
+              <header
+                className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4"
+                style={{ viewTransitionName: 'site-header' }}
+              >
                 <SidebarToggle className="-ml-1" />
                 <Separator orientation="vertical" className="mr-2 h-4" />
                 <SearchDialog className="ml-auto" />

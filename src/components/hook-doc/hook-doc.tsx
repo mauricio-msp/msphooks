@@ -135,6 +135,7 @@ function NeighborLink({ hook, direction }: { hook: HookMeta; direction: 'prev' |
   return (
     <Link
       href={`/hooks/${hook.id}/`}
+      transitionTypes={[isNext ? 'nav-forward' : 'nav-back']}
       data-icon-trigger
       className={`flex flex-col gap-1 rounded-lg border p-4 transition-colors hover:border-primary ${isNext ? 'items-end text-right' : ''}`}
     >

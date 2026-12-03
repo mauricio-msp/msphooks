@@ -182,3 +182,106 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* View transitions (React <ViewTransition> in DocLayout).
+   Exit is quick so the old page gets out of the way; enter waits for it, then settles in. */
+:root {
+  --vt-exit: 150ms;
+  --vt-enter: 210ms;
+  --vt-move: 400ms;
+}
+
+/* Clicks during a transition go to the live page instead of the overlay. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Header and desktop sidebar stay put while the content moves. */
+[data-slot='sidebar-container'] {
+  view-transition-name: app-sidebar;
+}
+::view-transition-group(site-header),
+::view-transition-group(app-sidebar) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header),
+::view-transition-old(app-sidebar) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(app-sidebar) {
+  animation: none;
+}
+
+/* Sidebar, search and other untyped navigations: fade with a small rise. */
+::view-transition-old(.page-fade) {
+  animation: var(--vt-exit) ease-out both vt-fade reverse;
+}
+::view-transition-new(.page-fade) {
+  animation:
+    var(--vt-enter) ease-out var(--vt-exit) both vt-fade,
+    var(--vt-move) ease-out both vt-rise;
+}
+
+/* Previous / next links: slide in the direction of travel. */
+::view-transition-old(.nav-forward) {
+  --vt-offset: -60px;
+  animation:
+    var(--vt-exit) ease-in both vt-fade reverse,
+    var(--vt-move) ease-in-out both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --vt-offset: 60px;
+  animation:
+    var(--vt-enter) ease-out var(--vt-exit) both vt-fade,
+    var(--vt-move) ease-in-out both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --vt-offset: 60px;
+  animation:
+    var(--vt-exit) ease-in both vt-fade reverse,
+    var(--vt-move) ease-in-out both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --vt-offset: -60px;
+  animation:
+    var(--vt-enter) ease-out var(--vt-exit) both vt-fade,
+    var(--vt-move) ease-in-out both vt-slide;
+}
+
+@keyframes vt-fade {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@keyframes vt-rise {
+  from {
+    translate: 0 10px;
+  }
+  to {
+    translate: 0;
+  }
+}
+@keyframes vt-slide {
+  from {
+    translate: var(--vt-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
