@@ -55,7 +55,7 @@ export default async function HookPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      <HookDoc hook={hook} />
+      <HookDoc key={hook.id} hook={hook} />
     </>
   )
 }
