@@ -9,6 +9,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { AppSidebar, type NavGroup } from '@/components/app-sidebar'
 import { SearchDialog } from '@/components/search/search-dialog'
 import { SidebarToggle } from '@/components/sidebar-toggle'
+import { SiteFooter } from '@/components/site-footer'
 import { ThemeProvider } from '@/components/theme/theme-provider'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Separator } from '@/components/ui/separator'
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <ThemeToggle />
               </header>
               <main className="min-w-0 flex-1">{children}</main>
+              <SiteFooter />
             </SidebarInset>
           </SidebarProvider>
         </ThemeProvider>
