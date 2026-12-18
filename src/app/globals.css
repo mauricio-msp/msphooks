@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './hooks-logo.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -17,7 +18,7 @@
   --popover: oklch(0.993 0.003 85);
   --popover-foreground: oklch(0.22 0.02 260);
   --primary: oklch(0.48 0.19 262);
-  --primary-foreground: oklch(0.99 0 0);
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.952 0.009 85);
   --secondary-foreground: oklch(0.22 0.02 260);
   --muted: oklch(0.945 0.009 85);
@@ -27,7 +28,7 @@
   --destructive: oklch(0.55 0.2 27);
   --border: oklch(0.885 0.012 85);
   --input: oklch(0.885 0.012 85);
-  --ring: oklch(0.48 0.19 262);
+  --ring: #0277c8;
 
   --success: oklch(0.52 0.13 150);
   --signal: oklch(0.55 0.19 33);
@@ -35,12 +36,20 @@
 
   --sidebar: oklch(0.958 0.008 85);
   --sidebar-foreground: oklch(0.22 0.02 260);
-  --sidebar-primary: oklch(0.48 0.19 262);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.92 0.035 262);
-  --sidebar-accent-foreground: oklch(0.3 0.14 262);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #dceefb;
+  --sidebar-accent-foreground: #1846a8;
   --sidebar-border: oklch(0.885 0.012 85);
-  --sidebar-ring: oklch(0.48 0.19 262);
+  --sidebar-ring: var(--ring);
+
+  --brand-icon: #0277c8;
+  --brand-text: linear-gradient(90deg, #1853c6, #0277c8);
+  --brand-action: linear-gradient(135deg, #1853c6, #0369a1);
+
+  --signature-from: #1853c6;
+  --signature-mid: #0369a1;
+  --signature-to: #0e7490;
 
   /* Shiki css-variables theme */
   --shiki-foreground: oklch(0.25 0.02 260);
@@ -63,8 +72,8 @@
   --card-foreground: oklch(0.95 0.008 85);
   --popover: oklch(0.205 0.022 262);
   --popover-foreground: oklch(0.95 0.008 85);
-  --primary: oklch(0.72 0.14 258);
-  --primary-foreground: oklch(0.17 0.02 262);
+  --primary: #38bdf8;
+  --primary-foreground: #07111f;
   --secondary: oklch(0.24 0.024 262);
   --secondary-foreground: oklch(0.95 0.008 85);
   --muted: oklch(0.24 0.024 262);
@@ -74,7 +83,7 @@
   --destructive: oklch(0.7 0.17 25);
   --border: oklch(0.3 0.025 262);
   --input: oklch(0.32 0.025 262);
-  --ring: oklch(0.72 0.14 258);
+  --ring: #38bdf8;
 
   --success: oklch(0.76 0.13 150);
   --signal: oklch(0.72 0.16 35);
@@ -82,12 +91,20 @@
 
   --sidebar: oklch(0.155 0.02 262);
   --sidebar-foreground: oklch(0.95 0.008 85);
-  --sidebar-primary: oklch(0.72 0.14 258);
-  --sidebar-primary-foreground: oklch(0.17 0.02 262);
-  --sidebar-accent: oklch(0.26 0.05 262);
-  --sidebar-accent-foreground: oklch(0.88 0.07 258);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: #0c2a40;
+  --sidebar-accent-foreground: #bae6fd;
   --sidebar-border: oklch(0.28 0.025 262);
-  --sidebar-ring: oklch(0.72 0.14 258);
+  --sidebar-ring: var(--ring);
+
+  --brand-icon: #38bdf8;
+  --brand-text: linear-gradient(90deg, #60a5fa, #67e8f9);
+  --brand-action: linear-gradient(135deg, #38bdf8, #67e8f9);
+
+  --signature-from: #3b82f6;
+  --signature-mid: #0ea5e9;
+  --signature-to: #67e8f9;
 
   --shiki-foreground: oklch(0.92 0.01 85);
   --shiki-token-keyword: oklch(0.76 0.12 258);
@@ -131,6 +148,7 @@
   --color-success: var(--success);
   --color-signal: var(--signal);
   --color-code: var(--code);
+  --color-brand-icon: var(--brand-icon);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -143,7 +161,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   html {
     scroll-padding-top: 5rem;
@@ -163,6 +181,68 @@
   }
   ::selection {
     background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+}
+
+.brand-text {
+  background: var(--brand-text);
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .brand-text {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+@utility text-shine {
+  color: transparent;
+  background:
+    linear-gradient(
+        90deg,
+        transparent,
+        var(--signature-to) 30%,
+        var(--signature-mid) 55%,
+        var(--signature-from) 75%,
+        transparent
+      )
+      calc(-100% - 140px) 0 / 140px 100% no-repeat,
+    var(--muted-foreground);
+  background-clip: text;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shine 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  @media (forced-colors: active) {
+    background: none;
+    color: LinkText;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position:
+      calc(-100% - 140px) 0,
+      0 0;
+  }
+
+  to {
+    background-position:
+      calc(100% + 140px) 0,
+      0 0;
+  }
+}
+
+@utility animate-beam {
+  animation: beam 6s linear infinite;
+}
+
+@keyframes beam {
+  to {
+    stroke-dashoffset: -100;
   }
 }
 

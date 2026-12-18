@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { ComponentProps } from 'react'
 import { GETTING_STARTED_ICON, GROUP_ICONS, ICON_PERIOD } from '@/components/group-icons'
-import { LogoMark } from '@/components/logo-mark'
+import { HooksLogo } from '@/components/hooks-logo'
 import { type AnimatedIcon, LoopIcon } from '@/components/loop-icon'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import {
@@ -45,7 +45,7 @@ function SectionLabel({
 }) {
   return (
     <SidebarGroupLabel className="gap-2 text-[13px] font-semibold text-sidebar-foreground">
-      <LoopIcon icon={icon} period={period} className="text-primary" />
+      <LoopIcon icon={icon} period={period} className="text-brand-icon" />
       {children}
     </SidebarGroupLabel>
   )
@@ -70,13 +70,8 @@ export function AppSidebar({
     <Sidebar {...props}>
       {/* Same height as the page header (h-14) so both bottom borders line up. */}
       <SidebarHeader className="h-14 shrink-0 justify-center border-b py-0">
-        <Link
-          href="/"
-          onClick={closeOnMobile}
-          data-logo-trigger
-          className="flex items-center gap-2.5 px-2"
-        >
-          <LogoMark />
+        <Link href="/" onClick={closeOnMobile} className="flex items-center gap-2.5 px-2">
+          <HooksLogo className="h-9" />
           <span className="flex flex-col leading-tight">
             <span className="font-mono text-sm font-semibold">@msp/hooks</span>
             <span className="text-xs text-muted-foreground">Hooks React para copiar</span>

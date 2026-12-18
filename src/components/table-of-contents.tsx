@@ -42,7 +42,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
               data-active={activeId === item.id}
               className={cn(
                 '-ml-px block border-l border-transparent pl-4 text-muted-foreground transition-colors hover:text-foreground',
-                'data-[active=true]:border-foreground data-[active=true]:font-medium data-[active=true]:text-foreground',
+                'data-[active=true]:border-primary data-[active=true]:font-medium data-[active=true]:text-primary',
               )}
             >
               {item.label}

@@ -61,7 +61,9 @@ export default function Home() {
     <DocLayout toc={TOC}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }} />
       <header className="space-y-4">
-        <h1 className="text-4xl font-semibold tracking-tight">Hooks React para copiar e colar</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">
+          Hooks React para <span className="brand-text">copiar e colar</span>
+        </h1>
         <p className="text-lg text-balance text-muted-foreground">
           {hooks.length} hooks em TypeScript para o que o dia a dia pede: viewport, storage, rede,
           timers e eventos. Leia a implementação, veja a demo e copie o arquivo. Os{' '}
@@ -103,7 +105,7 @@ export default function Home() {
           return (
             <div key={group.category} data-icon-trigger className="space-y-3">
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-icon/10 text-brand-icon">
                   <LoopIcon
                     icon={GROUP_ICONS[group.category]}
                     period={ICON_PERIOD[group.category]}
