@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CheckIcon } from '@/components/icons/check'
 import { CopyIcon } from '@/components/icons/copy'
+import { useMessages } from '@/components/locale-provider'
 import { LoopIcon } from '@/components/loop-icon'
 import { Button } from '@/components/ui/button'
 import { useCopyToClipboard } from '@/features/use-copy-to-clipboard'
@@ -11,6 +12,7 @@ import { cn } from '@/lib/utils'
 /** Copy-to-clipboard button. The parent positions it via `className`:
  *  top-right for multi-line blocks, vertically centered for one-liners. */
 export function CopyButton({ value, className }: { value: string; className?: string }) {
+  const { code } = useMessages()
   const [, copyToClipboard] = useCopyToClipboard()
   const [copied, setCopied] = useState(false)
   const timeout = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -32,7 +34,7 @@ export function CopyButton({ value, className }: { value: string; className?: st
       variant="ghost"
       size="icon-xs"
       onClick={copy}
-      aria-label={copied ? 'Copiado' : 'Copiar código'}
+      aria-label={copied ? code.copied : code.copy}
       data-copied={copied}
       data-icon-trigger
       className={cn(

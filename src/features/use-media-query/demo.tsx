@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { useCopy } from '@/components/locale-provider'
 import { cn } from '@/lib/utils'
 import { useMediaQuery } from './index'
 
@@ -33,7 +34,17 @@ function QueryRow({ query }: { query: string }) {
   )
 }
 
+const COPY = {
+  pt: {
+    label: 'Sua própria query, redimensione a janela ou troque o tema do SO para vê-la mudar:',
+  },
+  en: {
+    label: 'Your own query. Resize the window or switch the system theme to see it change:',
+  },
+}
+
 export function Demo() {
+  const copy = useCopy(COPY)
   const inputId = useId()
   const [custom, setCustom] = useState('(min-width: 1024px)')
 
@@ -47,7 +58,7 @@ export function Demo() {
 
       <div className="space-y-2">
         <label htmlFor={inputId} className="text-sm text-muted-foreground">
-          Sua própria query, redimensione a janela ou troque o tema do SO para vê-la mudar:
+          {copy.label}
         </label>
         <input
           id={inputId}

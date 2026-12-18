@@ -1,8 +1,20 @@
 'use client'
 
+import { DemoNote } from '@/components/demo-note'
+import { useCopy } from '@/components/locale-provider'
 import { useWindowSize } from './index'
 
+const COPY = {
+  pt: {
+    note: 'Redimensione a janela do navegador. O objeto retornado só ganha nova referência quando `width` ou `height` realmente mudam.',
+  },
+  en: {
+    note: 'Resize the browser window. The returned object only gets a new reference when `width` or `height` really change.',
+  },
+}
+
 export function Demo() {
+  const copy = useCopy(COPY)
   const { width, height } = useWindowSize()
 
   return (
@@ -17,10 +29,7 @@ export function Demo() {
         <span className="text-3xl font-semibold tabular-nums">{height}</span>
         <span className="text-sm text-muted-foreground">px</span>
       </div>
-      <p className="text-sm text-muted-foreground">
-        Redimensione a janela do navegador. O objeto retornado só ganha nova referência quando{' '}
-        <code>width</code> ou <code>height</code> realmente mudam.
-      </p>
+      <DemoNote text={copy.note} />
     </div>
   )
 }

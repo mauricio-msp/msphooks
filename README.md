@@ -9,7 +9,7 @@
 
 **Hooks React em TypeScript para copiar e colar. Sem pacote: o arquivo é seu.**
 
-[Site](https://msphooks.vercel.app) | [Conceitos](https://msphooks.vercel.app/concepts/) | [Hooks](https://msphooks.vercel.app/#hooks)
+[Site](https://msphooks.vercel.app) | [Conceitos](https://msphooks.vercel.app/concepts/) | [Hooks](https://msphooks.vercel.app/#hooks) | [English](https://msphooks.vercel.app/en/)
 
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1853c6.svg)](LICENSE)
 [![React 19](https://img.shields.io/badge/React-19-0277c8.svg)](https://react.dev)
@@ -87,17 +87,21 @@ Cada hook é uma pasta autocontida: implementação, teste, demo e metadados jun
 
 ```
 src/
-  app/                      # rotas do Next (/, /concepts, /hooks/[hookId])
+  app/
+    (pt)/                   # páginas em português (/, /concepts, /hooks/[hookId])
+    en/                     # as mesmas páginas em inglês, em /en
   features/<use-x>/
     index.ts                # o hook (é o arquivo que o usuário copia)
     <use-x>.test.ts         # testes
     demo.tsx                # demo ao vivo ('use client')
-    meta.ts                 # textos da documentação (dados puros)
+    meta.ts                 # dados e textos da documentação em português
+    meta.en.ts              # os mesmos textos em inglês
   registry/
     index.ts                # agrega os meta.ts em grupos
     demos.ts                # id -> componente de demo
     source.ts               # lê index.ts do disco no build
   components/               # layout da doc e shadcn/ui
+  lib/i18n/                 # idiomas, endereços e textos da interface
   lib/highlight.ts          # Shiki no servidor, cores via CSS variables
 ```
 
@@ -105,6 +109,9 @@ O código mostrado em cada página é lido do próprio `index.ts` durante o buil
 então a documentação nunca diverge da implementação. Imports entre hooks
 (`@/features/...`) aparecem como `@/hooks/...`, que é onde o arquivo vai parar no
 projeto de quem copia.
+
+O português é o idioma padrão e não tem prefixo no endereço. Para um hook novo,
+escreva `meta.ts` e `meta.en.ts`: um teste avisa quando falta algum texto em inglês.
 
 ## Desenvolvimento
 

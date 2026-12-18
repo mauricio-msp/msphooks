@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import type { ComponentProps } from 'react'
 import { GETTING_STARTED_ICON, GROUP_ICONS, ICON_PERIOD } from '@/components/group-icons'
 import { HooksLogo } from '@/components/hooks-logo'
+import { useLocale, useMessages } from '@/components/locale-provider'
 import { type AnimatedIcon, LoopIcon } from '@/components/loop-icon'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import {
@@ -20,6 +21,7 @@ import {
   SidebarSeparator,
   useSidebar,
 } from '@/components/ui/sidebar'
+import { localize } from '@/lib/i18n/config'
 import type { HookCategory } from '@/registry'
 
 /** Only what the nav needs, so the full docs data never reaches the client. */
@@ -28,11 +30,6 @@ export interface NavGroup {
   label: string
   hooks: { id: string; name: string }[]
 }
-
-const GUIDES = [
-  { href: '/', label: 'Introdução' },
-  { href: '/concepts/', label: 'Conceitos' },
-]
 
 function SectionLabel({
   icon,
@@ -56,6 +53,8 @@ export function AppSidebar({
   ...props
 }: ComponentProps<typeof Sidebar> & { groups: NavGroup[] }) {
   const pathname = usePathname()
+  const locale = useLocale()
+  const { nav, site } = useMessages()
   const { setOpenMobile, isMobile } = useSidebar()
   const total = groups.reduce((sum, group) => sum + group.hooks.length, 0)
 
@@ -66,15 +65,24 @@ export function AppSidebar({
     if (isMobile) setOpenMobile(false)
   }
 
+  const guides = [
+    { href: localize('/', locale), label: nav.introduction },
+    { href: localize('/concepts/', locale), label: nav.concepts },
+  ]
+
   return (
     <Sidebar {...props}>
       {/* Same height as the page header (h-14) so both bottom borders line up. */}
       <SidebarHeader className="h-14 shrink-0 justify-center border-b py-0">
-        <Link href="/" onClick={closeOnMobile} className="flex items-center gap-2.5 px-2">
+        <Link
+          href={localize('/', locale)}
+          onClick={closeOnMobile}
+          className="flex items-center gap-2.5 px-2"
+        >
           <HooksLogo className="h-9" />
           <span className="flex flex-col leading-tight">
             <span className="font-mono text-sm font-semibold">@msp/hooks</span>
-            <span className="text-xs text-muted-foreground">Hooks React para copiar</span>
+            <span className="text-xs text-muted-foreground">{site.tagline}</span>
           </span>
         </Link>
       </SidebarHeader>
@@ -82,9 +90,9 @@ export function AppSidebar({
       <SidebarContent className="overflow-hidden">
         <ScrollArea className="h-full">
           <SidebarGroup data-icon-trigger>
-            <SectionLabel icon={GETTING_STARTED_ICON}>Primeiros passos</SectionLabel>
+            <SectionLabel icon={GETTING_STARTED_ICON}>{nav.gettingStarted}</SectionLabel>
             <SidebarMenu>
-              {GUIDES.map((guide) => (
+              {guides.map((guide) => (
                 <SidebarMenuItem key={guide.href}>
                   <SidebarMenuButton
                     asChild
@@ -113,7 +121,7 @@ export function AppSidebar({
               </SectionLabel>
               <SidebarMenu>
                 {group.hooks.map((hook) => {
-                  const href = `/hooks/${hook.id}/`
+                  const href = localize(`/hooks/${hook.id}/`, locale)
                   return (
                     <SidebarMenuItem key={hook.id}>
                       <SidebarMenuButton

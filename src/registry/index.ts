@@ -24,7 +24,9 @@ import { meta as useToggle } from '@/features/use-toggle/meta'
 import { meta as useWebSocket } from '@/features/use-web-socket/meta'
 import { meta as useWindowScroll } from '@/features/use-window-scroll/meta'
 import { meta as useWindowSize } from '@/features/use-window-size/meta'
-import type { HookCategory, HookGroup, HookMeta } from './types'
+import type { Locale } from '@/lib/i18n/config'
+import { englishTexts } from '@/registry/english'
+import type { HookCategory, HookGroup, HookMeta, HookText } from '@/registry/types'
 
 export type {
   HookCategory,
@@ -33,6 +35,7 @@ export type {
   HookNote,
   HookParam,
   HookReturn,
+  HookText,
   HookTypeAlias,
   HookTypeField,
 } from './types'
@@ -68,23 +71,46 @@ export const hooks: HookMeta[] = [
   useIdle,
 ]
 
-export const hooksById = new Map(hooks.map((hook) => [hook.id, hook]))
+const translate = (hook: HookMeta, text: HookText): HookMeta => ({
+  ...hook,
+  summary: text.summary,
+  description: text.description,
+  usage: text.usage ?? hook.usage,
+  notes: text.notes,
+  returns: { ...hook.returns, description: text.returns },
+  parameters: hook.parameters?.map((param) => ({
+    ...param,
+    description: text.parameters?.[param.name] ?? param.description,
+  })),
+  typeAliases: hook.typeAliases?.map((alias) => ({
+    ...alias,
+    description: text.typeAliases?.[alias.name]?.description ?? alias.description,
+    fields: alias.fields.map((field) => ({
+      ...field,
+      description: text.typeAliases?.[alias.name]?.fields[field.name] ?? field.description,
+    })),
+  })),
+})
 
-export function getHook(id: string): HookMeta | undefined {
-  return hooksById.get(id)
+const hooksByLocale: Record<Locale, HookMeta[]> = {
+  pt: hooks,
+  en: hooks.map((hook) => translate(hook, englishTexts[hook.id])),
 }
 
+export const getHook = (id: string, locale: Locale) =>
+  hooksByLocale[locale].find((hook) => hook.id === id)
+
 /** Sibling hooks this one imports, transitively. They must be copied alongside it. */
-export function getHookDependencies(id: string): HookMeta[] {
+export function getHookDependencies(id: string, locale: Locale): HookMeta[] {
   const result: HookMeta[] = []
   const seen = new Set<string>([id])
 
   const visit = (hookId: string) => {
-    for (const dep of hooksById.get(hookId)?.dependencies ?? []) {
+    for (const dep of getHook(hookId, locale)?.dependencies ?? []) {
       if (seen.has(dep)) continue
       seen.add(dep)
 
-      const depHook = hooksById.get(dep)
+      const depHook = getHook(dep, locale)
       if (!depHook) continue
 
       visit(dep)
@@ -97,8 +123,8 @@ export function getHookDependencies(id: string): HookMeta[] {
 }
 
 /** Previous/next hooks in sidebar order, for the page footer navigation. */
-export function getHookNeighbors(id: string): { prev?: HookMeta; next?: HookMeta } {
-  const ordered = hookGroups.flatMap((group) => group.hooks)
+export function getHookNeighbors(id: string, locale: Locale): { prev?: HookMeta; next?: HookMeta } {
+  const ordered = getHookGroups(locale).flatMap((group) => group.hooks)
   const index = ordered.findIndex((hook) => hook.id === id)
 
   if (index === -1) return {}
@@ -106,36 +132,58 @@ export function getHookNeighbors(id: string): { prev?: HookMeta; next?: HookMeta
   return { prev: ordered[index - 1], next: ordered[index + 1] }
 }
 
-const GROUP_ORDER: { category: HookCategory; label: string; description: string }[] = [
+const GROUPS: { category: HookCategory; label: string; description: Record<Locale, string> }[] = [
   {
     category: 'browser',
     label: 'Browser',
-    description: 'Conectividade, visibilidade da aba, URL, tela cheia, localização e rede.',
+    description: {
+      pt: 'Conectividade, visibilidade da aba, URL, tela cheia, localização e rede.',
+      en: 'Connectivity, tab visibility, URL, full screen, location and network.',
+    },
   },
   {
     category: 'layout',
     label: 'Layout & Viewport',
-    description: 'Media queries, breakpoints, dimensões e visibilidade de elementos.',
+    description: {
+      pt: 'Media queries, breakpoints, dimensões e visibilidade de elementos.',
+      en: 'Media queries, breakpoints, sizes and element visibility.',
+    },
   },
   {
     category: 'storage',
     label: 'Storage',
-    description: 'Persistência no navegador, sincronizada com a UI.',
+    description: {
+      pt: 'Persistência no navegador, sincronizada com a UI.',
+      en: 'Persistence in the browser, in sync with the UI.',
+    },
   },
-  { category: 'state', label: 'State', description: 'Helpers de estado local.' },
+  {
+    category: 'state',
+    label: 'State',
+    description: { pt: 'Helpers de estado local.', en: 'Helpers for local state.' },
+  },
   {
     category: 'timing',
     label: 'Timing',
-    description: 'Debounce, throttle e timers cientes do ciclo de vida.',
+    description: {
+      pt: 'Debounce, throttle e timers cientes do ciclo de vida.',
+      en: 'Debounce, throttle and timers that follow the component lifecycle.',
+    },
   },
   {
     category: 'events',
     label: 'Events',
-    description: 'Listeners de DOM, clique fora e inatividade do usuário.',
+    description: {
+      pt: 'Listeners de DOM, clique fora e inatividade do usuário.',
+      en: 'DOM listeners, clicks outside and user inactivity.',
+    },
   },
 ]
 
-export const hookGroups: HookGroup[] = GROUP_ORDER.map((group) => ({
-  ...group,
-  hooks: hooks.filter((hook) => hook.category === group.category),
-})).filter((group) => group.hooks.length > 0)
+export const getHookGroups = (locale: Locale): HookGroup[] =>
+  GROUPS.map(({ category, label, description }) => ({
+    category,
+    label,
+    description: description[locale],
+    hooks: hooksByLocale[locale].filter((hook) => hook.category === category),
+  })).filter((group) => group.hooks.length > 0)

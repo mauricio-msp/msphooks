@@ -34,15 +34,14 @@ export function searchEntries(entries: SearchEntry[], query: string, limit = 30)
     .map((item) => item.entry)
 }
 
-const KIND_ORDER: [SearchKind, string][] = [
-  ['page', 'Páginas'],
-  ['hook', 'Hooks'],
-  ['section', 'Seções'],
-]
+const KIND_ORDER: SearchKind[] = ['page', 'hook', 'section']
 
-export function groupByKind(entries: SearchEntry[]): [string, SearchEntry[]][] {
-  return KIND_ORDER.map(([kind, label]): [string, SearchEntry[]] => [
-    label,
+export function groupByKind(
+  entries: SearchEntry[],
+  labels: Record<SearchKind, string>,
+): [string, SearchEntry[]][] {
+  return KIND_ORDER.map((kind): [string, SearchEntry[]] => [
+    labels[kind],
     entries.filter((entry) => entry.kind === kind),
   ]).filter(([, items]) => items.length > 0)
 }

@@ -1,9 +1,23 @@
 'use client'
 
+import { DemoNote } from '@/components/demo-note'
+import { useCopy } from '@/components/locale-provider'
 import { Button } from '@/components/ui/button'
 import { useHash } from './index'
 
+const COPY = {
+  pt: {
+    clear: 'Limpar',
+    note: 'Clique nos botões, o hook reflete o `#hash` da URL via evento `hashchange`.',
+  },
+  en: {
+    clear: 'Clear',
+    note: 'Click the buttons: the hook follows the `#hash` of the URL through the `hashchange` event.',
+  },
+}
+
 export function Demo() {
+  const copy = useCopy(COPY)
   const hash = useHash()
 
   return (
@@ -20,13 +34,10 @@ export function Demo() {
           #section-2
         </Button>
         <Button size="sm" variant="ghost" onClick={() => (window.location.hash = '')}>
-          Limpar
+          {copy.clear}
         </Button>
       </div>
-      <p className="text-sm text-muted-foreground">
-        Clique nos botões, o hook reflete o <code>#hash</code> da URL via evento{' '}
-        <code>hashchange</code>.
-      </p>
+      <DemoNote text={copy.note} />
     </div>
   )
 }

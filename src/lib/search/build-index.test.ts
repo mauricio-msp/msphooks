@@ -1,8 +1,8 @@
-import { CONCEPT_SECTIONS } from '@/app/concepts/sections'
+import { conceptSections } from '@/lib/concepts'
 import { buildSearchIndex } from '@/lib/search/build-index'
-import { hookGroups, hooks } from '@/registry'
+import { getHookGroups, hooks } from '@/registry'
 
-const index = buildSearchIndex()
+const index = buildSearchIndex('pt')
 
 describe('buildSearchIndex', () => {
   it('includes the guide pages', () => {
@@ -18,7 +18,7 @@ describe('buildSearchIndex', () => {
     const hookEntries = index.filter((e) => e.kind === 'hook')
     expect(hookEntries).toHaveLength(hooks.length)
 
-    for (const group of hookGroups) {
+    for (const group of getHookGroups('pt')) {
       for (const hook of group.hooks) {
         const found = hookEntries.find((e) => e.title === hook.name)
         expect(found?.href).toBe(`/hooks/${hook.id}/`)
@@ -31,7 +31,7 @@ describe('buildSearchIndex', () => {
   })
 
   it('links concept sections to their anchors', () => {
-    for (const section of CONCEPT_SECTIONS) {
+    for (const section of Object.values(conceptSections.pt)) {
       expect(index).toContainEqual(
         expect.objectContaining({
           kind: 'section',
@@ -63,6 +63,16 @@ describe('buildSearchIndex', () => {
     )
     expect(paramEntry?.parent).toBe(hook.name)
     expect(paramEntry?.text).not.toContain('`')
+  })
+
+  it('keeps the English index in English pages', () => {
+    const english = buildSearchIndex('en')
+
+    expect(english).toHaveLength(index.length)
+    expect(english.every((e) => e.href.startsWith('/en/'))).toBe(true)
+    expect(english).toContainEqual(
+      expect.objectContaining({ title: 'Introduction', group: 'Pages', href: '/en/' }),
+    )
   })
 
   it('uses unique ids', () => {

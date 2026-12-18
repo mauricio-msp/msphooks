@@ -1,13 +1,17 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
+import type { Locale } from '@/lib/i18n/config'
+import { messages } from '@/lib/i18n/messages'
+import { SITE_NAME } from '@/lib/site'
+import { getHook } from '@/registry'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 
 const GRID =
   'linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px)'
 
-export async function renderOg({ title, subtitle }: { title: string; subtitle: string }) {
+async function renderOg(locale: Locale, title: string, subtitle: string) {
   const icon = await readFile(join(process.cwd(), 'src/app/icon.svg'), 'base64')
 
   return new ImageResponse(
@@ -26,9 +30,21 @@ export async function renderOg({ title, subtitle }: { title: string; subtitle: s
       </div>
 
       <div tw="flex text-[26px] text-[#7f8aa3]">
-        React · TypeScript · useSyncExternalStore · Copie e cole
+        React · TypeScript · useSyncExternalStore · {messages[locale].site.ogFooter}
       </div>
     </div>,
     OG_SIZE,
   )
+}
+
+export function renderHomeOg(locale: Locale) {
+  const { title, ogSubtitle } = messages[locale].site
+
+  return renderOg(locale, title, ogSubtitle)
+}
+
+export function renderHookOg(locale: Locale, hookId: string) {
+  const hook = getHook(hookId, locale)
+
+  return renderOg(locale, hook?.name ?? SITE_NAME, hook?.summary ?? messages[locale].site.title)
 }

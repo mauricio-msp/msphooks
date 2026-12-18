@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { DemoNote } from '@/components/demo-note'
+import { useCopy } from '@/components/locale-provider'
 import { useDocumentVisibility } from './index'
 
 function format(seconds: number): string {
@@ -9,7 +11,21 @@ function format(seconds: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
+const COPY = {
+  pt: {
+    counting: 'contando…',
+    paused: 'pausado (aba oculta)',
+    note: 'Este cronômetro conta o tempo em que a aba esteve **visível**. Troque de aba ou minimize a janela por alguns segundos e volte, ele pausou enquanto `visibilityState` era `hidden` e retomou ao voltar.',
+  },
+  en: {
+    counting: 'counting…',
+    paused: 'paused (tab hidden)',
+    note: 'This timer counts how long the tab was **visible**. Switch tabs or minimize the window for a few seconds and come back: it paused while `visibilityState` was `hidden` and resumed when you returned.',
+  },
+}
+
 export function Demo() {
+  const copy = useCopy(COPY)
   const visibility = useDocumentVisibility()
   const visible = visibility === 'visible'
   const [seconds, setSeconds] = useState(0)
@@ -33,14 +49,10 @@ export function Demo() {
         />
         <span className="font-mono text-3xl font-semibold tabular-nums">{format(seconds)}</span>
         <span className="text-sm text-muted-foreground">
-          {visible ? 'contando…' : 'pausado (aba oculta)'}
+          {visible ? copy.counting : copy.paused}
         </span>
       </div>
-      <p className="text-sm text-muted-foreground">
-        Este cronômetro conta o tempo em que a aba esteve <strong>visível</strong>. Troque de aba ou
-        minimize a janela por alguns segundos e volte, ele pausou enquanto{' '}
-        <code>visibilityState</code> era <code>hidden</code> e retomou ao voltar.
-      </p>
+      <DemoNote text={copy.note} />
     </div>
   )
 }

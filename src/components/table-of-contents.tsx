@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useMessages } from '@/components/locale-provider'
 import { cn } from '@/lib/utils'
 
 export interface TocItem {
@@ -10,6 +11,7 @@ export interface TocItem {
 
 /** "On This Page" rail with scroll-spy. Highlights the section nearest the top. */
 export function TableOfContents({ items }: { items: TocItem[] }) {
+  const { nav } = useMessages()
   const [activeId, setActiveId] = useState<string | undefined>(items[0]?.id)
 
   useEffect(() => {
@@ -32,8 +34,8 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null
 
   return (
-    <nav aria-label="Nesta página" className="text-sm">
-      <p className="mb-3 text-sm font-medium">Nesta página</p>
+    <nav aria-label={nav.onThisPage} className="text-sm">
+      <p className="mb-3 text-sm font-medium">{nav.onThisPage}</p>
       <ul className="space-y-2 border-l">
         {items.map((item) => (
           <li key={item.id}>

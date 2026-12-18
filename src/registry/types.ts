@@ -65,6 +65,16 @@ export interface HookMeta {
   notes: HookNote[]
 }
 
+export interface HookText {
+  summary: string
+  description: string[]
+  parameters?: Record<string, string>
+  returns: string
+  typeAliases?: Record<string, { description: string; fields: Record<string, string> }>
+  usage?: string
+  notes: HookNote[]
+}
+
 export interface HookGroup {
   category: HookCategory
   label: string

@@ -1,10 +1,28 @@
 'use client'
 
 import { useState } from 'react'
+import { DemoNote } from '@/components/demo-note'
+import { useCopy } from '@/components/locale-provider'
 import { Input } from '@/components/ui/input'
 import { useDebounceValue } from './index'
 
+const COPY = {
+  pt: {
+    placeholder: 'Digite algo rápido…',
+    immediate: 'imediato',
+    empty: 'vazio',
+    note: 'O valor `debounced` só acompanha 500 ms depois que você para de digitar.',
+  },
+  en: {
+    placeholder: 'Type something fast…',
+    immediate: 'immediate',
+    empty: 'empty',
+    note: 'The `debounced` value only catches up 500 ms after you stop typing.',
+  },
+}
+
 export function Demo() {
+  const copy = useCopy(COPY)
   const [text, setText] = useState('')
   const debounced = useDebounceValue(text, 500)
 
@@ -13,17 +31,15 @@ export function Demo() {
       <Input
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Digite algo rápido…"
+        placeholder={copy.placeholder}
       />
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 font-mono text-sm">
-        <dt className="text-muted-foreground">imediato</dt>
-        <dd className="truncate">{text || 'vazio'}</dd>
+        <dt className="text-muted-foreground">{copy.immediate}</dt>
+        <dd className="truncate">{text || copy.empty}</dd>
         <dt className="text-muted-foreground">debounced</dt>
-        <dd className="truncate font-semibold">{debounced || 'vazio'}</dd>
+        <dd className="truncate font-semibold">{debounced || copy.empty}</dd>
       </dl>
-      <p className="text-sm text-muted-foreground">
-        O valor <code>debounced</code> só acompanha 500&nbsp;ms depois que você para de digitar.
-      </p>
+      <DemoNote text={copy.note} />
     </div>
   )
 }

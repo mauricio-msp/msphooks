@@ -2,20 +2,42 @@
 
 import { ArrowDown, ArrowUp, Send, WifiOff } from 'lucide-react'
 import { useState } from 'react'
+import { DemoNote } from '@/components/demo-note'
+import { useCopy } from '@/components/locale-provider'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { useWebSocket } from './index'
-
-const LABELS = ['Conectando', 'Aberto', 'Fechando', 'Fechado'] as const
 
 interface LogEntry {
   dir: 'out' | 'in'
   text: string
 }
 
+const COPY = {
+  pt: {
+    greeting: 'Olá, @msp/hooks',
+    states: ['Conectando', 'Aberto', 'Fechando', 'Fechado'],
+    failed:
+      'Não foi possível conectar ao echo público. Precisa de internet (e o servidor precisa estar no ar). O hook funciona; foi a rede da demo que falhou.',
+    send: 'Enviar',
+    waiting: 'Aguardando mensagens…',
+    note: 'Conecta a um echo público (`wss://ws.postman-echo.com/raw`): cada mensagem enviada (↑) volta como eco (↓). A conexão é compartilhada: dois pontos da UI nesta URL usam o mesmo socket.',
+  },
+  en: {
+    greeting: 'Hello, @msp/hooks',
+    states: ['Connecting', 'Open', 'Closing', 'Closed'],
+    failed:
+      'Could not connect to the public echo. It needs internet (and the server has to be up). The hook works; it was the network of the demo that failed.',
+    send: 'Send',
+    waiting: 'Waiting for messages…',
+    note: 'Connects to a public echo (`wss://ws.postman-echo.com/raw`): each message you send (↑) comes back as an echo (↓). The connection is shared: two parts of the UI with this URL use the same socket.',
+  },
+}
+
 export function Demo() {
-  const [text, setText] = useState('Olá, @msp/hooks')
+  const copy = useCopy(COPY)
+  const [text, setText] = useState(copy.greeting)
   const [log, setLog] = useState<LogEntry[]>([])
   // onMessage sees EVERY message, so the log never skips one.
   const { readyState, send } = useWebSocket('wss://ws.postman-echo.com/raw', {
@@ -46,17 +68,15 @@ export function Demo() {
           className="size-3 rounded-full bg-muted-foreground data-[state=open]:bg-success"
         />
         <span className="font-mono text-sm">
-          readyState = <span className="font-semibold">{readyState}</span> ({LABELS[readyState]})
+          readyState = <span className="font-semibold">{readyState}</span> (
+          {copy.states[readyState]})
         </span>
       </div>
 
       {failed ? (
         <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
           <WifiOff className="size-4 shrink-0" />
-          <span>
-            Não foi possível conectar ao echo público. Precisa de internet (e o servidor precisa
-            estar no ar). O hook funciona; foi a rede da demo que falhou.
-          </span>
+          <span>{copy.failed}</span>
         </div>
       ) : null}
 
@@ -68,13 +88,13 @@ export function Demo() {
         />
         <Button disabled={!open} onClick={handleSend}>
           <Send />
-          Enviar
+          {copy.send}
         </Button>
       </div>
 
       <ul className="min-h-24 space-y-1 rounded-lg border bg-muted/40 p-3 font-mono text-sm">
         {log.length === 0 ? (
-          <li className="text-muted-foreground">Aguardando mensagens…</li>
+          <li className="text-muted-foreground">{copy.waiting}</li>
         ) : (
           log.map((entry, i) => (
             <li
@@ -95,13 +115,7 @@ export function Demo() {
         )}
       </ul>
 
-      <p className="text-sm text-muted-foreground">
-        Conecta a um echo público (<code>wss://ws.postman-echo.com/raw</code>): cada mensagem
-        enviada (
-        <ArrowUp className="inline size-3" />) volta como eco (
-        <ArrowDown className="inline size-3" />
-        ). A conexão é compartilhada: dois pontos da UI nesta URL usam o mesmo socket.
-      </p>
+      <DemoNote text={copy.note} />
     </div>
   )
 }

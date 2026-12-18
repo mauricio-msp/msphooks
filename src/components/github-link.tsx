@@ -1,11 +1,12 @@
 import { Star } from 'lucide-react'
 import { getStars } from '@/lib/github'
+import { languageTags, type Locale } from '@/lib/i18n/config'
+import { messages } from '@/lib/i18n/messages'
 import { REPO_URL } from '@/lib/site'
 
-const compact = new Intl.NumberFormat('pt-BR', { notation: 'compact' })
-
-export async function GitHubLink() {
+export async function GitHubLink({ locale }: { locale: Locale }) {
   const stars = await getStars()
+  const compact = new Intl.NumberFormat(languageTags[locale], { notation: 'compact' })
 
   return (
     <a
@@ -24,7 +25,7 @@ export async function GitHubLink() {
         <span className="hidden items-center gap-1 tabular-nums sm:inline-flex">
           <Star aria-hidden className="size-3.5 fill-brand-icon text-brand-icon" />
           {compact.format(stars)}
-          <span className="sr-only">estrelas</span>
+          <span className="sr-only">{messages[locale].site.stars}</span>
         </span>
       )}
     </a>

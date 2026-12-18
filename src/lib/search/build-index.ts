@@ -1,41 +1,44 @@
-import { CONCEPT_SECTIONS } from '@/app/concepts/sections'
+import { conceptsDescription, conceptSections } from '@/lib/concepts'
+import { type Locale, localize } from '@/lib/i18n/config'
+import { messages } from '@/lib/i18n/messages'
 import type { SearchEntry } from '@/lib/search/types'
-import { hookGroups } from '@/registry'
+import { getHookGroups } from '@/registry'
 
 const stripCode = (value: string) => value.replace(/`/g, '')
 
-export function buildSearchIndex(): SearchEntry[] {
+export function buildSearchIndex(locale: Locale): SearchEntry[] {
+  const { nav, search } = messages[locale]
   const entries: SearchEntry[] = [
     {
       id: 'page:intro',
       kind: 'page',
-      title: 'Introdução',
-      text: 'Hooks React para copiar e colar. Por que, como usar, alias',
-      href: '/',
-      group: 'Páginas',
+      title: nav.introduction,
+      text: search.introduction,
+      href: localize('/', locale),
+      group: search.kinds.page,
     },
     {
       id: 'page:concepts',
       kind: 'page',
-      title: 'Conceitos',
-      text: 'Por que os hooks que leem do navegador são feitos sobre useSyncExternalStore',
-      href: '/concepts/',
-      group: 'Páginas',
+      title: nav.concepts,
+      text: conceptsDescription[locale],
+      href: localize('/concepts/', locale),
+      group: search.kinds.page,
     },
-    ...CONCEPT_SECTIONS.map((section) => ({
+    ...Object.values(conceptSections[locale]).map((section) => ({
       id: `concepts:${section.id}`,
       kind: 'section' as const,
       title: section.title,
-      parent: 'Conceitos',
+      parent: nav.concepts,
       text: section.label,
-      href: `/concepts/#${section.id}`,
-      group: 'Seções',
+      href: localize(`/concepts/#${section.id}`, locale),
+      group: search.kinds.section,
     })),
   ]
 
-  for (const group of hookGroups) {
+  for (const group of getHookGroups(locale)) {
     for (const hook of group.hooks) {
-      const base = `/hooks/${hook.id}/`
+      const base = localize(`/hooks/${hook.id}/`, locale)
 
       entries.push({
         id: `hook:${hook.id}`,
@@ -55,7 +58,7 @@ export function buildSearchIndex(): SearchEntry[] {
           parent: hook.name,
           text: stripCode(note.body),
           href: `${base}#why`,
-          group: 'Seções',
+          group: search.kinds.section,
         })
       })
 
@@ -67,7 +70,7 @@ export function buildSearchIndex(): SearchEntry[] {
           parent: hook.name,
           text: stripCode(`${param.type} ${param.description}`),
           href: `${base}#api`,
-          group: 'Seções',
+          group: search.kinds.section,
         })
       })
     }

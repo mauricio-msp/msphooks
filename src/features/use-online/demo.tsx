@@ -1,10 +1,30 @@
 'use client'
 
 import { Wifi, WifiOff } from 'lucide-react'
+import { DemoNote } from '@/components/demo-note'
+import { useCopy } from '@/components/locale-provider'
 import { cn } from '@/lib/utils'
 import { useOnline } from './index'
 
+const COPY = {
+  pt: {
+    online: 'Conectado',
+    offline: 'Sem conexão',
+    saved: 'Suas alterações são salvas automaticamente.',
+    later: 'As alterações serão sincronizadas quando você voltar a ficar online.',
+    note: 'Desative a rede (DevTools → Network → Offline) para ver o banner reagir em tempo real.',
+  },
+  en: {
+    online: 'Connected',
+    offline: 'No connection',
+    saved: 'Your changes are saved automatically.',
+    later: 'Your changes will sync when you are back online.',
+    note: 'Turn the network off (DevTools → Network → Offline) to see the banner react in real time.',
+  },
+}
+
 export function Demo() {
+  const copy = useCopy(COPY)
   const online = useOnline()
 
   return (
@@ -23,17 +43,11 @@ export function Demo() {
       >
         {online ? <Wifi className="size-5 shrink-0" /> : <WifiOff className="size-5 shrink-0" />}
         <div className="text-sm">
-          <p className="font-medium text-foreground">{online ? 'Conectado' : 'Sem conexão'}</p>
-          <p className="text-muted-foreground">
-            {online
-              ? 'Suas alterações são salvas automaticamente.'
-              : 'As alterações serão sincronizadas quando você voltar a ficar online.'}
-          </p>
+          <p className="font-medium text-foreground">{online ? copy.online : copy.offline}</p>
+          <p className="text-muted-foreground">{online ? copy.saved : copy.later}</p>
         </div>
       </div>
-      <p className="text-sm text-muted-foreground">
-        Desative a rede (DevTools → Network → Offline) para ver o banner reagir em tempo real.
-      </p>
+      <DemoNote text={copy.note} />
     </div>
   )
 }

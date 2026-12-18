@@ -4,6 +4,7 @@ import { FileTextIcon, HashIcon, SearchIcon } from 'lucide-react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { HooksLogo } from '@/components/hooks-logo'
+import { useLocale, useMessages } from '@/components/locale-provider'
 import { isSearchShortcut } from '@/components/search/shortcut'
 import {
   Command,
@@ -14,6 +15,7 @@ import {
   CommandList,
 } from '@/components/ui/command'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { localize } from '@/lib/i18n/config'
 import { groupByKind, searchEntries } from '@/lib/search/search'
 import type { SearchEntry } from '@/lib/search/types'
 import { cn } from '@/lib/utils'
@@ -51,6 +53,8 @@ export function SearchDialog({ className }: { className?: string }) {
   const router = useRouter()
   const pathname = usePathname()
   const isMac = useIsMac()
+  const locale = useLocale()
+  const { search } = useMessages()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [entries, setEntries] = useState<SearchEntry[]>([])
@@ -60,7 +64,7 @@ export function SearchDialog({ className }: { className?: string }) {
   const load = useCallback(() => {
     setStatus('loading')
 
-    fetch('/search-index.json')
+    fetch(localize('/search-index.json', locale))
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status))
         return response.json() as Promise<SearchEntry[]>
@@ -70,7 +74,7 @@ export function SearchDialog({ className }: { className?: string }) {
         setStatus('ready')
       })
       .catch(() => setStatus('error'))
-  }, [])
+  }, [locale])
 
   const changeOpen = useCallback(
     (next: boolean) => {
@@ -95,13 +99,13 @@ export function SearchDialog({ className }: { className?: string }) {
   }, [changeOpen, open])
 
   const groups = useMemo(() => {
-    if (query.trim()) return groupByKind(searchEntries(entries, query))
+    if (query.trim()) return groupByKind(searchEntries(entries, query), search.kinds)
 
     return groupByLabel(
       entries.filter((e) => e.kind !== 'section'),
       (e) => e.group,
     )
-  }, [entries, query])
+  }, [entries, query, search])
 
   const select = (entry: SearchEntry) => {
     const [path, hash] = entry.href.split('#')
@@ -135,7 +139,7 @@ export function SearchDialog({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => changeOpen(true)}
-        aria-label="Buscar"
+        aria-label={search.label}
         aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
         className={cn(
           'flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:w-56',
@@ -143,7 +147,7 @@ export function SearchDialog({ className }: { className?: string }) {
         )}
       >
         <SearchIcon className="size-4 shrink-0" />
-        <span className="hidden sm:inline">Buscar…</span>
+        <span className="hidden sm:inline">{search.trigger}</span>
         <kbd className="ml-auto hidden rounded-sm border bg-muted px-1.5 font-mono text-[11px] sm:inline">
           {isMac ? '⌘K' : 'Ctrl K'}
         </kbd>
@@ -155,36 +159,30 @@ export function SearchDialog({ className }: { className?: string }) {
           showCloseButton={false}
           onCloseAutoFocus={scrollToPending}
         >
-          <DialogTitle className="sr-only">Buscar na documentação</DialogTitle>
-          <DialogDescription className="sr-only">
-            Busque hooks, seções e parâmetros. Use as setas para navegar e Enter para abrir.
-          </DialogDescription>
+          <DialogTitle className="sr-only">{search.title}</DialogTitle>
+          <DialogDescription className="sr-only">{search.description}</DialogDescription>
 
           <Command
-            label="Buscar na documentação"
+            label={search.title}
             shouldFilter={false}
             className="**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]]:px-2 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-2.5"
           >
-            <CommandInput
-              value={query}
-              onValueChange={setQuery}
-              placeholder="Buscar hooks, seções, parâmetros..."
-            />
+            <CommandInput value={query} onValueChange={setQuery} placeholder={search.placeholder} />
 
             {status === 'loading' ? (
               <p role="status" className="py-6 text-center text-sm text-muted-foreground">
-                Carregando…
+                {search.loading}
               </p>
             ) : null}
 
             {status === 'error' ? (
               <p role="alert" className="py-6 text-center text-sm text-destructive">
-                Não foi possível carregar a busca.
+                {search.error}
               </p>
             ) : null}
 
-            <CommandList label="Resultados" className="max-h-[min(60vh,420px)]">
-              {status === 'ready' ? <CommandEmpty>Nada encontrado.</CommandEmpty> : null}
+            <CommandList label={search.results} className="max-h-[min(60vh,420px)]">
+              {status === 'ready' ? <CommandEmpty>{search.empty}</CommandEmpty> : null}
 
               {groups.map(([name, items]) => (
                 <CommandGroup key={name} heading={name}>

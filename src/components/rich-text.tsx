@@ -1,10 +1,12 @@
 import { Fragment } from 'react'
 
+const CHIP = 'rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.85em] text-foreground'
+
 /**
  * Renders prose with `inline code` and **bold** spans. Keeps docs authoring
  * simple: metadata stays plain strings, no markdown engine needed.
  */
-export function RichText({ text }: { text: string }) {
+export function RichText({ text, codeClassName = CHIP }: { text: string; codeClassName?: string }) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g)
 
   return (
@@ -15,10 +17,7 @@ export function RichText({ text }: { text: string }) {
 
         if (part.startsWith('`') && part.endsWith('`')) {
           return (
-            <code
-              key={key}
-              className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.85em] text-foreground"
-            >
+            <code key={key} className={codeClassName}>
               {part.slice(1, -1)}
             </code>
           )

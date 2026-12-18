@@ -1,3 +1,4 @@
+import { messages } from '@/lib/i18n/messages'
 import { groupByKind, normalize, searchEntries } from '@/lib/search/search'
 import type { SearchEntry } from '@/lib/search/types'
 
@@ -61,7 +62,12 @@ describe('groupByKind', () => {
       'storage',
     )
 
-    expect(groupByKind(ranked).map(([name, items]) => [name, items.map((e) => e.id)])).toEqual([
+    expect(
+      groupByKind(ranked, messages.pt.search.kinds).map(([name, items]) => [
+        name,
+        items.map((e) => e.id),
+      ]),
+    ).toEqual([
       ['Páginas', ['page']],
       ['Hooks', ['hook']],
       ['Seções', ['sec']],

@@ -1,19 +1,13 @@
-import { OG_SIZE, renderOg } from '@/lib/og'
-import { getHook, hooks } from '@/registry'
+import type { HookPageProps } from '@/components/pages/hook-page'
+import { OG_SIZE, renderHookOg } from '@/lib/og'
+import { hooks } from '@/registry'
 
 export const alt = '@msp/hooks'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 
-export function generateStaticParams() {
-  return hooks.map((hook) => ({ hookId: hook.id }))
-}
+export const generateStaticParams = () => hooks.map((hook) => ({ hookId: hook.id }))
 
-export default async function OgImage({ params }: { params: Promise<{ hookId: string }> }) {
-  const hook = getHook((await params).hookId)
-
-  return renderOg({
-    title: hook?.name ?? '@msp/hooks',
-    subtitle: hook?.summary ?? 'Hooks React para copiar e colar',
-  })
+export default async function OgImage({ params }: HookPageProps) {
+  return renderHookOg('pt', (await params).hookId)
 }

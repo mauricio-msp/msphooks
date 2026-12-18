@@ -1,26 +1,25 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { HookDoc } from '@/components/hook-doc/hook-doc'
+import { languageTags, localize, type Locale } from '@/lib/i18n/config'
+import { messages } from '@/lib/i18n/messages'
 import { AUTHOR, jsonLd, pageMetadata, REPO_URL, SITE_NAME, SITE_URL } from '@/lib/site'
-import { getHook, hooks } from '@/registry'
+import { getHook } from '@/registry'
 
-interface Props {
+export interface HookPageProps {
   params: Promise<{ hookId: string }>
 }
 
-// Every hook page is generated at build time; unknown ids are a real 404.
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return hooks.map((hook) => ({ hookId: hook.id }))
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const hook = getHook((await params).hookId)
+export async function hookMetadata(
+  locale: Locale,
+  params: HookPageProps['params'],
+): Promise<Metadata> {
+  const hook = getHook((await params).hookId, locale)
   if (!hook) return {}
 
   return pageMetadata({
-    title: `${hook.name}: hook React em TypeScript`,
+    locale,
+    title: `${hook.name}: ${messages[locale].hook.headline}`,
     description: hook.summary,
     path: `/hooks/${hook.id}/`,
     type: 'article',
@@ -28,19 +27,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-export default async function HookPage({ params }: Props) {
-  const hook = getHook((await params).hookId)
+export async function HookPage({ locale, params }: HookPageProps & { locale: Locale }) {
+  const hook = getHook((await params).hookId, locale)
   if (!hook) notFound()
 
   const data = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: `${hook.name}: hook React em TypeScript`,
+    headline: `${hook.name}: ${messages[locale].hook.headline}`,
     description: hook.summary,
-    url: `${SITE_URL}/hooks/${hook.id}/`,
-    inLanguage: 'pt-BR',
+    url: `${SITE_URL}${localize(`/hooks/${hook.id}/`, locale)}`,
+    inLanguage: languageTags[locale],
     author: { '@type': 'Person', ...AUTHOR },
-    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}${localize('/', locale)}` },
     about: ['React', 'TypeScript', hook.name],
     proficiencyLevel: 'Intermediate',
     hasPart: {
@@ -55,7 +54,7 @@ export default async function HookPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
-      <HookDoc key={hook.id} hook={hook} />
+      <HookDoc key={hook.id} hook={hook} locale={locale} />
     </>
   )
 }

@@ -1,10 +1,22 @@
 'use client'
 
+import { DemoNote } from '@/components/demo-note'
+import { useCopy } from '@/components/locale-provider'
 import { BREAKPOINTS, type Breakpoint, useBreakpoints } from './index'
 
 const KEYS = Object.keys(BREAKPOINTS) as Breakpoint[]
 
+const COPY = {
+  pt: {
+    note: 'Redimensione a janela, cada chip acende quando a largura cruza o breakpoint. Composto sobre `useMediaQuery`, uma query por breakpoint.',
+  },
+  en: {
+    note: 'Resize the window: each chip lights up when the width crosses its breakpoint. Composed over `useMediaQuery`, one query per breakpoint.',
+  },
+}
+
 export function Demo() {
+  const copy = useCopy(COPY)
   const bp = useBreakpoints()
 
   return (
@@ -26,10 +38,7 @@ export function Demo() {
         ))}
       </div>
 
-      <p className="text-sm text-muted-foreground">
-        Redimensione a janela, cada chip acende quando a largura cruza o breakpoint. Composto sobre{' '}
-        <code>useMediaQuery</code>, uma query por breakpoint.
-      </p>
+      <DemoNote text={copy.note} />
     </div>
   )
 }

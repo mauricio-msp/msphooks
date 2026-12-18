@@ -1,9 +1,24 @@
 'use client'
 
+import { useCopy } from '@/components/locale-provider'
 import { Button } from '@/components/ui/button'
 import { useToggle } from './index'
 
+const COPY = {
+  pt: {
+    toggle: 'Alternar',
+    on: 'Ligar',
+    off: 'Desligar',
+  },
+  en: {
+    toggle: 'Toggle',
+    on: 'Turn on',
+    off: 'Turn off',
+  },
+}
+
 export function Demo() {
+  const copy = useCopy(COPY)
   const [on, toggle] = useToggle()
 
   return (
@@ -18,13 +33,13 @@ export function Demo() {
       </div>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={() => toggle()}>
-          Alternar
+          {copy.toggle}
         </Button>
         <Button size="sm" variant="secondary" onClick={() => toggle(true)}>
-          Ligar
+          {copy.on}
         </Button>
         <Button size="sm" variant="ghost" onClick={() => toggle(false)}>
-          Desligar
+          {copy.off}
         </Button>
       </div>
     </div>
