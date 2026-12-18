@@ -1,8 +1,65 @@
-# msp-hooks
+<div align="center">
 
-Hooks React em TypeScript para copiar e colar, com documentação navegável e demo
-ao vivo de cada um. Não há pacote nem CLI: você copia o arquivo e ele passa a ser
-seu.
+<a href="https://msphooks.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg" />
+    <img src=".github/assets/logo-light.svg" alt="@msp/hooks" width="380" />
+  </picture>
+</a>
+
+**Hooks React em TypeScript para copiar e colar. Sem pacote: o arquivo é seu.**
+
+[Site](https://msphooks.vercel.app) | [Conceitos](https://msphooks.vercel.app/concepts/) | [Hooks](https://msphooks.vercel.app/#hooks)
+
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1853c6.svg)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-0277c8.svg)](https://react.dev)
+[![Stars](https://img.shields.io/github/stars/mauricio-msp/msphooks?color=0a8fcc)](https://github.com/mauricio-msp/msphooks/stargazers)
+
+<a href="https://msphooks.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/home-dark.webp" />
+    <img src=".github/assets/home-light.webp" alt="Página inicial do @msp/hooks, com a lista de hooks na barra lateral" width="880" />
+  </picture>
+</a>
+
+</div>
+
+## Como usar
+
+1. Abra um hook no [site](https://msphooks.vercel.app) e veja a demo.
+2. Copie o código para `src/hooks/`. Quando um hook usa outro, a página mostra os dois arquivos.
+3. Importe e use.
+
+```tsx
+import { useOnline } from '@/hooks/use-online'
+
+export function Status() {
+  const isOnline = useOnline()
+
+  return <p>{isOnline ? 'Conectado' : 'Sem conexão'}</p>
+}
+```
+
+Precisa de React 19 ou mais recente. Os imports usam o alias `@/` apontando para `src/`.
+
+## O que você recebe
+
+- **Sem pacote.** Nada para instalar nem atualizar. O arquivo entra no seu repositório.
+- **Feitos sobre `useSyncExternalStore`.** Sem tearing e com um valor definido para o servidor.
+- **Prontos para SSR.** Cada hook passa por renderização no servidor e hidratação de verdade.
+- **Testados.** Todos têm testes com Vitest, incluindo os casos de borda.
+- **Documentados.** Demo ao vivo, API e o motivo de cada decisão.
+
+## Hooks (26)
+
+| Grupo             | Hooks                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Browser           | `useOnline`, `useDocumentVisibility`, `useHash`, `useFullscreen`, `useGeolocation`, `useCopyToClipboard`, `useWebSocket` |
+| Layout & Viewport | `useMediaQuery`, `useBreakpoints`, `useWindowSize`, `useWindowScroll`, `useResizeObserver`, `useIntersectionObserver`    |
+| Storage           | `useLocalStorage`, `useSessionStorage`                                                                                   |
+| State             | `useToggle`, `usePrevious`                                                                                               |
+| Timing            | `useDebounceValue`, `useDebounceCallback`, `useThrottleValue`, `useThrottleCallback`, `useInterval`, `useTimeout`        |
+| Events            | `useEventListener`, `useClickOutside`, `useIdle`                                                                         |
 
 ## A tese
 
@@ -24,35 +81,7 @@ Aqui toda fonte externa passa por `useSyncExternalStore`:
 5. **Eventos não são estado.** Mensagens de WebSocket chegam por callback
    (`onMessage`), não só por `lastMessage`.
 
-## Hooks (26)
-
-| Grupo             | Hooks                                                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Browser           | `useOnline`, `useDocumentVisibility`, `useHash`, `useFullscreen`, `useGeolocation`, `useCopyToClipboard`, `useWebSocket` |
-| Layout & Viewport | `useMediaQuery`, `useBreakpoints`, `useWindowSize`, `useWindowScroll`, `useResizeObserver`, `useIntersectionObserver`    |
-| Storage           | `useLocalStorage`, `useSessionStorage`                                                                                   |
-| State             | `useToggle`, `usePrevious`                                                                                               |
-| Timing            | `useDebounceValue`, `useDebounceCallback`, `useThrottleValue`, `useThrottleCallback`, `useInterval`, `useTimeout`        |
-| Events            | `useEventListener`, `useClickOutside`, `useIdle`                                                                         |
-
-## Stack
-
-React 19 · Next.js 16 (App Router, `output: 'export'`) · TypeScript strict ·
-Tailwind CSS v4 · shadcn/ui · Shiki (no build) · Vitest · oxlint · oxfmt · pnpm.
-
-## Scripts
-
-```sh
-pnpm dev           # servidor de desenvolvimento
-pnpm build         # gera o site estático em out/
-pnpm start         # serve out/ em localhost:3000
-pnpm test          # vitest
-pnpm typecheck     # tsc --noEmit
-pnpm lint          # oxlint
-pnpm format        # oxfmt
-```
-
-## Arquitetura
+## Repositório
 
 Cada hook é uma pasta autocontida: implementação, teste, demo e metadados juntos.
 
@@ -76,3 +105,28 @@ O código mostrado em cada página é lido do próprio `index.ts` durante o buil
 então a documentação nunca diverge da implementação. Imports entre hooks
 (`@/features/...`) aparecem como `@/hooks/...`, que é onde o arquivo vai parar no
 projeto de quem copia.
+
+## Desenvolvimento
+
+Você precisa de Node e pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+| Comando          | O que faz                        |
+| ---------------- | -------------------------------- |
+| `pnpm dev`       | Servidor de desenvolvimento      |
+| `pnpm build`     | Gera o site estático em `out/`   |
+| `pnpm start`     | Serve `out/` em `localhost:3000` |
+| `pnpm test`      | Testes com Vitest                |
+| `pnpm typecheck` | Verifica os tipos                |
+| `pnpm lint`      | Verifica o código com oxlint     |
+| `pnpm format`    | Formata o código com oxfmt       |
+
+Feito com React 19, Next.js 16 (App Router, `output: 'export'`), TypeScript strict, Tailwind CSS v4, shadcn/ui e Shiki.
+
+## Licença
+
+MIT © 2026 [Maurício Porfírio](https://github.com/mauricio-msp)

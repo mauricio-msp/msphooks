@@ -26,6 +26,12 @@
         "react/purity": "off",
         "eslint/no-shadow": "off"
       }
+    },
+    {
+      "files": ["src/lib/og.tsx"],
+      "rules": {
+        "nextjs/no-img-element": "off"
+      }
     }
   ],
   "settings": {

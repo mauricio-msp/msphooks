@@ -12,7 +12,9 @@ export const SITE_DESCRIPTION =
 
 export const AUTHOR = { name: 'Maurício Porfírio', url: 'https://github.com/mauricio-msp' }
 
-export const REPO_URL = 'https://github.com/mauricio-msp/msphooks'
+export const REPOSITORY = 'mauricio-msp/msphooks'
+
+export const REPO_URL = `https://github.com/${REPOSITORY}`
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 

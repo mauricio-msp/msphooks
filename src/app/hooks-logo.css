@@ -1,0 +1,155 @@
+:root {
+  --hook-from: #1853c6;
+  --hook-mid: #0277c8;
+  --hook-to: #0a8fcc;
+}
+
+.dark {
+  --hook-from: #3b82f6;
+  --hook-mid: #0ea5e9;
+  --hook-to: #67e8f9;
+}
+
+.hooks-logo {
+  overflow: visible;
+}
+.hooks-logo * {
+  transform-box: view-box;
+}
+.hooks-logo .value {
+  opacity: 0;
+  transform-origin: 57px 30px;
+}
+.hooks-logo .pull {
+  transform-origin: 11px 22px;
+}
+.hooks-logo .stem {
+  transform-origin: 11px 56px;
+}
+.hooks-logo .slash {
+  transform-origin: 167px 32px;
+}
+.hooks-logo[data-playing] * {
+  animation-duration: 2.6s;
+  animation-iteration-count: var(--runs, 1);
+}
+.hooks-logo[data-playing] .stem {
+  animation-name: hooks-stem;
+}
+.hooks-logo[data-playing] .line {
+  animation-name: hooks-line;
+}
+.hooks-logo[data-playing] .value {
+  animation-name: hooks-value;
+}
+.hooks-logo[data-playing] .pull {
+  animation-name: hooks-pull;
+}
+.hooks-logo[data-playing] .slash {
+  animation-name: hooks-slash;
+}
+.hooks-logo[data-paused] * {
+  animation-play-state: paused !important;
+}
+@keyframes hooks-stem {
+  0%,
+  12% {
+    transform: scaleY(1);
+  }
+  17% {
+    transform: scaleY(0.86);
+  }
+  25% {
+    transform: scaleY(1.06);
+  }
+  31%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes hooks-line {
+  0% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    animation-timing-function: ease-in;
+  }
+  14%,
+  18% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  48%,
+  100% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hooks-value {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(-24px);
+    animation-timing-function: ease-in;
+  }
+  56% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.15);
+  }
+  69%,
+  100% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.2);
+  }
+}
+@keyframes hooks-pull {
+  0%,
+  56% {
+    transform: scaleY(1);
+  }
+  62% {
+    transform: scaleY(1.16);
+  }
+  70% {
+    transform: scaleY(0.93);
+  }
+  77% {
+    transform: scaleY(1.04);
+  }
+  84%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes hooks-slash {
+  0%,
+  60% {
+    transform: rotate(0);
+  }
+  66% {
+    transform: rotate(16deg);
+  }
+  74% {
+    transform: rotate(-9deg);
+  }
+  81% {
+    transform: rotate(4deg);
+  }
+  87%,
+  100% {
+    transform: rotate(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hooks-logo[data-playing] * {
+    animation: none !important;
+  }
+}
