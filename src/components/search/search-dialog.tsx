@@ -1,8 +1,9 @@
 'use client'
 
-import { FileTextIcon, HashIcon, SearchIcon, WebhookIcon } from 'lucide-react'
+import { FileTextIcon, HashIcon, SearchIcon } from 'lucide-react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { HooksLogo } from '@/components/hooks-logo'
 import { isSearchShortcut } from '@/components/search/shortcut'
 import {
   Command,
@@ -19,7 +20,11 @@ import { cn } from '@/lib/utils'
 
 type Status = 'idle' | 'loading' | 'ready' | 'error'
 
-const KIND_ICON = { page: FileTextIcon, hook: WebhookIcon, section: HashIcon }
+function HookIcon({ className }: { className?: string }) {
+  return <HooksLogo animate="none" className={className} />
+}
+
+const KIND_ICON = { page: FileTextIcon, hook: HookIcon, section: HashIcon }
 
 const noopSubscribe = () => () => {}
 
