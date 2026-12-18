@@ -7,12 +7,14 @@ import { useIntersectionObserver } from './index'
 
 const COPY = {
   pt: {
+    label: 'Área de rolagem',
     scroll: 'Role para baixo até o alvo aparecer ↓',
     visible: 'Visível',
     keep: 'Continue rolando…',
     note: 'Role a caixa, quando o alvo entra na área visível, `isIntersecting` vira `true`. É a base de lazy-load, scroll infinito e animações ao rolar.',
   },
   en: {
+    label: 'Scroll area',
     scroll: 'Scroll down until the target appears ↓',
     visible: 'Visible',
     keep: 'Keep scrolling…',
@@ -31,7 +33,11 @@ export function Demo() {
     <div className="space-y-3">
       <div
         ref={setContainer}
-        className="h-44 overflow-y-auto rounded-lg border bg-muted/40 p-3 text-sm"
+        role="region"
+        aria-label={copy.label}
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        className="h-44 overflow-y-auto rounded-lg border bg-muted/40 p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <p className="text-muted-foreground">{copy.scroll}</p>
         <div className="h-48" />

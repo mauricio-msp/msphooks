@@ -15,13 +15,10 @@ const PRESETS = [
 function QueryRow({ query }: { query: string }) {
   const matches = useMediaQuery(query)
   return (
-    <li
-      role="status"
-      aria-live="polite"
-      className="flex items-center justify-between gap-4 rounded-md border bg-muted/30 px-3 py-2"
-    >
+    <li className="flex items-center justify-between gap-4 rounded-md border bg-muted/30 px-3 py-2">
       <code className="text-xs sm:text-sm">{query}</code>
       <span
+        role="status"
         data-matches={matches}
         className={cn(
           'shrink-0 rounded-sm px-2 py-0.5 font-mono text-xs font-semibold',
@@ -67,7 +64,11 @@ export function Demo() {
           spellCheck={false}
           className="w-full rounded-md border bg-background px-3 py-2 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
-        {custom.trim() ? <QueryRow query={custom.trim()} /> : null}
+        {custom.trim() ? (
+          <ul>
+            <QueryRow query={custom.trim()} />
+          </ul>
+        ) : null}
       </div>
     </div>
   )

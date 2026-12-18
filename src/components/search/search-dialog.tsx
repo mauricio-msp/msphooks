@@ -139,7 +139,6 @@ export function SearchDialog({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => changeOpen(true)}
-        aria-label={search.label}
         aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
         className={cn(
           'flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:w-56',
@@ -147,8 +146,11 @@ export function SearchDialog({ className }: { className?: string }) {
         )}
       >
         <SearchIcon className="size-4 shrink-0" />
-        <span className="hidden sm:inline">{search.trigger}</span>
-        <kbd className="ml-auto hidden rounded-sm border bg-muted px-1.5 font-mono text-[11px] sm:inline">
+        <span className="sr-only sm:not-sr-only">{search.trigger}</span>
+        <kbd
+          aria-hidden
+          className="ml-auto hidden rounded-sm border bg-muted px-1.5 font-mono text-[11px] sm:inline"
+        >
           {isMac ? '⌘K' : 'Ctrl K'}
         </kbd>
       </button>

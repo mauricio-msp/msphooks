@@ -9,6 +9,7 @@ import { useCopyToClipboard } from './index'
 
 const COPY = {
   pt: {
+    label: 'Texto para copiar',
     copy: 'Copiar',
     copied: 'Copiado!',
     last: 'Último copiado:',
@@ -16,6 +17,7 @@ const COPY = {
     check: 'Cole em qualquer lugar para conferir.',
   },
   en: {
+    label: 'Text to copy',
     copy: 'Copy',
     copied: 'Copied!',
     last: 'Last copied:',
@@ -33,7 +35,7 @@ export function Demo() {
   return (
     <div className="space-y-3">
       <div className="flex gap-2">
-        <Input value={text} onChange={(e) => setText(e.target.value)} />
+        <Input aria-label={copy.label} value={text} onChange={(e) => setText(e.target.value)} />
         <Button onClick={() => copyText(text)}>
           {done ? <Check /> : <Copy />}
           {done ? copy.copied : copy.copy}

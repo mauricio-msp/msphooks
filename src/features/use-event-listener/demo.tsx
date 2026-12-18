@@ -31,7 +31,11 @@ export function Demo() {
 
   return (
     <div className="space-y-3">
-      <div role="status" aria-live="polite" className="flex items-baseline gap-3 font-mono">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex flex-wrap items-baseline gap-3 font-mono"
+      >
         <span className="text-sm text-muted-foreground">{copy.lastKey}</span>
         <kbd className="rounded-sm border bg-muted px-2 py-0.5 text-lg font-semibold">
           {key ?? copy.none}

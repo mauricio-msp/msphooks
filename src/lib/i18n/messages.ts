@@ -16,6 +16,7 @@ const pt = {
     gettingStarted: 'Primeiros passos',
     introduction: 'Introdução',
     concepts: 'Conceitos',
+    main: 'Principal',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
     onThisPage: 'Nesta página',
@@ -23,7 +24,6 @@ const pt = {
   },
   code: { copy: 'Copiar código', copied: 'Copiado' },
   search: {
-    label: 'Buscar',
     trigger: 'Buscar…',
     title: 'Buscar na documentação',
     description: 'Busque hooks, seções e parâmetros. Use as setas para navegar e Enter para abrir.',
@@ -77,6 +77,7 @@ const en: Messages = {
     gettingStarted: 'Getting started',
     introduction: 'Introduction',
     concepts: 'Concepts',
+    main: 'Main',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     onThisPage: 'On this page',
@@ -84,7 +85,6 @@ const en: Messages = {
   },
   code: { copy: 'Copy code', copied: 'Copied' },
   search: {
-    label: 'Search',
     trigger: 'Search…',
     title: 'Search the documentation',
     description: 'Search hooks, sections and parameters. Use the arrows to move and Enter to open.',

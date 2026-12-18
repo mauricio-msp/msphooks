@@ -16,6 +16,7 @@ interface LogEntry {
 
 const COPY = {
   pt: {
+    label: 'Mensagem',
     greeting: 'Olá, @msp/hooks',
     states: ['Conectando', 'Aberto', 'Fechando', 'Fechado'],
     failed:
@@ -25,6 +26,7 @@ const COPY = {
     note: 'Conecta a um echo público (`wss://ws.postman-echo.com/raw`): cada mensagem enviada (↑) volta como eco (↓). A conexão é compartilhada: dois pontos da UI nesta URL usam o mesmo socket.',
   },
   en: {
+    label: 'Message',
     greeting: 'Hello, @msp/hooks',
     states: ['Connecting', 'Open', 'Closing', 'Closed'],
     failed:
@@ -82,6 +84,7 @@ export function Demo() {
 
       <div className="flex gap-2">
         <Input
+          aria-label={copy.label}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}

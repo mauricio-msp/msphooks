@@ -2,19 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
-      "source": "/opengraph-image",
-      "headers": [{ "key": "Content-Type", "value": "image/png" }]
-    },
-    {
-      "source": "/hooks/:hookId/opengraph-image",
-      "headers": [{ "key": "Content-Type", "value": "image/png" }]
-    },
-    {
-      "source": "/en/opengraph-image",
-      "headers": [{ "key": "Content-Type", "value": "image/png" }]
-    },
-    {
-      "source": "/en/hooks/:hookId/opengraph-image",
+      "source": "/(.*opengraph-image/?)",
       "headers": [{ "key": "Content-Type", "value": "image/png" }]
     }
   ]

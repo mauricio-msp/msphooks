@@ -8,12 +8,14 @@ import { useDebounceValue } from './index'
 
 const COPY = {
   pt: {
+    label: 'Texto',
     placeholder: 'Digite algo rápido…',
     immediate: 'imediato',
     empty: 'vazio',
     note: 'O valor `debounced` só acompanha 500 ms depois que você para de digitar.',
   },
   en: {
+    label: 'Text',
     placeholder: 'Type something fast…',
     immediate: 'immediate',
     empty: 'empty',
@@ -29,6 +31,7 @@ export function Demo() {
   return (
     <div className="space-y-3">
       <Input
+        aria-label={copy.label}
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={copy.placeholder}

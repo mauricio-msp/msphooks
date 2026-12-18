@@ -8,12 +8,14 @@ import { useThrottleValue } from './index'
 
 const COPY = {
   pt: {
+    label: 'Texto',
     placeholder: 'Digite rápido…',
     immediate: 'imediato',
     empty: 'vazio',
     note: 'O valor `throttled` acompanha no máximo a cada 500 ms enquanto você digita, diferente do debounce, ele atualiza durante a digitação, não só no fim.',
   },
   en: {
+    label: 'Text',
     placeholder: 'Type fast…',
     immediate: 'immediate',
     empty: 'empty',
@@ -29,6 +31,7 @@ export function Demo() {
   return (
     <div className="space-y-3">
       <Input
+        aria-label={copy.label}
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={copy.placeholder}

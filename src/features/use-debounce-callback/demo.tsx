@@ -8,11 +8,13 @@ import { useDebounceCallback } from './index'
 
 const COPY = {
   pt: {
+    label: 'Texto',
     placeholder: 'Digite rápido…',
     saved: 'salvos (debounced)',
     note: 'A ação "salvar" só roda 600 ms depois que você para de digitar, muitos eventos, uma execução.',
   },
   en: {
+    label: 'Text',
     placeholder: 'Type fast…',
     saved: 'saved (debounced)',
     note: 'The "save" action only runs 600 ms after you stop typing: many events, one run.',
@@ -28,6 +30,7 @@ export function Demo() {
   return (
     <div className="space-y-3">
       <Input
+        aria-label={copy.label}
         placeholder={copy.placeholder}
         onChange={() => {
           setTyped((t) => t + 1)

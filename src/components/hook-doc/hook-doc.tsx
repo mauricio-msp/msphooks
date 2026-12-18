@@ -1,5 +1,6 @@
 import { ArrowLeftIcon } from '@/components/icons/arrow-left'
 import { ArrowRightIcon } from '@/components/icons/arrow-right'
+import { HookName } from '@/components/hook-name'
 import { LoopIcon } from '@/components/loop-icon'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -164,7 +165,9 @@ function NeighborLink({
         {isNext ? t.next : t.previous}
         {isNext ? <LoopIcon icon={ArrowRightIcon} size={14} period={900} /> : null}
       </span>
-      <span className="font-mono font-medium">{hook.name}</span>
+      <span className="font-mono text-sm font-medium sm:text-base">
+        <HookName name={hook.name} />
+      </span>
     </Link>
   )
 }
@@ -185,7 +188,9 @@ export function HookDoc({ hook, locale }: { hook: HookMeta; locale: Locale }) {
   return (
     <DocLayout toc={toc}>
       <header className="space-y-4">
-        <h1 className="font-mono text-3xl font-semibold tracking-tight">{hook.name}</h1>
+        <h1 className="font-mono text-3xl font-semibold tracking-tight">
+          <HookName name={hook.name} />
+        </h1>
         <p className="text-lg text-balance text-muted-foreground">{hook.summary}</p>
         {hook.source ? (
           <p className="text-sm text-muted-foreground">

@@ -72,77 +72,81 @@ export function AppSidebar({
 
   return (
     <Sidebar {...props}>
-      {/* Same height as the page header (h-14) so both bottom borders line up. */}
-      <SidebarHeader className="h-14 shrink-0 justify-center border-b py-0">
-        <Link
-          href={localize('/', locale)}
-          onClick={closeOnMobile}
-          className="flex items-center gap-2.5 px-2"
-        >
-          <HooksLogo className="h-9" />
-          <span className="flex flex-col leading-tight">
-            <span className="font-mono text-sm font-semibold">@msp/hooks</span>
-            <span className="text-xs text-muted-foreground">{site.tagline}</span>
-          </span>
-        </Link>
-      </SidebarHeader>
+      <nav aria-label={nav.main} className="contents">
+        {/* Same height as the page header (h-14) so both bottom borders line up. */}
+        <SidebarHeader className="h-14 shrink-0 justify-center border-b py-0">
+          <Link
+            href={localize('/', locale)}
+            onClick={closeOnMobile}
+            className="flex items-center gap-2.5 px-2"
+          >
+            <HooksLogo className="h-9" />
+            <span className="flex flex-col leading-tight">
+              <span className="font-mono text-sm font-semibold">@msp/hooks</span>
+              <span className="text-xs text-muted-foreground">{site.tagline}</span>
+            </span>
+          </Link>
+        </SidebarHeader>
 
-      <SidebarContent className="overflow-hidden">
-        <ScrollArea className="h-full">
-          <SidebarGroup data-icon-trigger>
-            <SectionLabel icon={GETTING_STARTED_ICON}>{nav.gettingStarted}</SectionLabel>
-            <SidebarMenu>
-              {guides.map((guide) => (
-                <SidebarMenuItem key={guide.href}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={isActive(guide.href)}
-                    className="pl-8 text-[13px]"
-                  >
-                    <Link href={guide.href} onClick={closeOnMobile}>
-                      {guide.label}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-
-          <SidebarSeparator className="my-2" />
-          <div className="flex items-baseline justify-between px-4 pt-2 pb-1">
-            <span className="text-[13px] font-semibold text-sidebar-foreground">Hooks</span>
-            <span className="text-[13px] text-muted-foreground tabular-nums">{total}</span>
-          </div>
-
-          {groups.map((group) => (
-            <SidebarGroup key={group.category} data-icon-trigger className="py-1">
-              <SectionLabel icon={GROUP_ICONS[group.category]} period={ICON_PERIOD[group.category]}>
-                {group.label}
-              </SectionLabel>
+        <SidebarContent className="overflow-hidden">
+          <ScrollArea className="h-full">
+            <SidebarGroup data-icon-trigger>
+              <SectionLabel icon={GETTING_STARTED_ICON}>{nav.gettingStarted}</SectionLabel>
               <SidebarMenu>
-                {group.hooks.map((hook) => {
-                  const href = localize(`/hooks/${hook.id}/`, locale)
-                  return (
-                    <SidebarMenuItem key={hook.id}>
-                      <SidebarMenuButton
-                        asChild
-                        size="sm"
-                        isActive={isActive(href)}
-                        className="pl-8 font-mono text-[13px]"
-                      >
-                        <Link href={href} onClick={closeOnMobile}>
-                          {hook.name}
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  )
-                })}
+                {guides.map((guide) => (
+                  <SidebarMenuItem key={guide.href}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive(guide.href)}
+                      className="pl-8 text-[13px]"
+                    >
+                      <Link href={guide.href} onClick={closeOnMobile}>
+                        {guide.label}
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
               </SidebarMenu>
             </SidebarGroup>
-          ))}
-        </ScrollArea>
-      </SidebarContent>
 
+            <SidebarSeparator className="my-2" />
+            <div className="flex items-baseline justify-between px-4 pt-2 pb-1">
+              <span className="text-[13px] font-semibold text-sidebar-foreground">Hooks</span>
+              <span className="text-[13px] text-muted-foreground tabular-nums">{total}</span>
+            </div>
+
+            {groups.map((group) => (
+              <SidebarGroup key={group.category} data-icon-trigger className="py-1">
+                <SectionLabel
+                  icon={GROUP_ICONS[group.category]}
+                  period={ICON_PERIOD[group.category]}
+                >
+                  {group.label}
+                </SectionLabel>
+                <SidebarMenu>
+                  {group.hooks.map((hook) => {
+                    const href = localize(`/hooks/${hook.id}/`, locale)
+                    return (
+                      <SidebarMenuItem key={hook.id}>
+                        <SidebarMenuButton
+                          asChild
+                          size="sm"
+                          isActive={isActive(href)}
+                          className="pl-8 font-mono text-[13px]"
+                        >
+                          <Link href={href} onClick={closeOnMobile}>
+                            {hook.name}
+                          </Link>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    )
+                  })}
+                </SidebarMenu>
+              </SidebarGroup>
+            ))}
+          </ScrollArea>
+        </SidebarContent>
+      </nav>
       <SidebarRail />
     </Sidebar>
   )
